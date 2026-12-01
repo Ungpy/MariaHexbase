@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.PlayerLoop;
+using UnityEngine.UI;
 
 public class DialogueManager : MonoBehaviour
 {
@@ -20,6 +21,7 @@ public class DialogueManager : MonoBehaviour
     [SerializeField] private DialogueLine prefab_DialogueLine;
     [SerializeField] private DialogueChoice prefab_DialogueChoice;
     [SerializeField] private TextAsset targetJsonFile;
+    [SerializeField] private GameObject BtnAreaEvent;
     //private Dictionary<string, DialogueData> DialogueMap;
 
 
@@ -33,6 +35,8 @@ public class DialogueManager : MonoBehaviour
     private DialogueData nextDialogue;
     bool isInDialog = false;
     bool isSelectingChoice = false;
+    bool isAllowNextDialogue = false; //บางทีกดรัวเกินละข้าม choice ไปเลย 
+    //int clickCount = 0;
 
     //DialogueData firstDialogue = null;
     private void Start()
@@ -54,9 +58,17 @@ public class DialogueManager : MonoBehaviour
 
     private void Update()
     {
-        if (!isSelectingChoice && isInDialog && Mouse.current.leftButton.wasPressedThisFrame)
+        if(Mouse.current.leftButton.wasPressedThisFrame)
         {
-            NextDialogue(nextDialogue);
+            if (!isSelectingChoice && isInDialog && isAllowNextDialogue)
+            {
+                //clickCount++;
+                //Debug.Log("isAllowNext set F : " + isAllowNextDialogue);
+                isAllowNextDialogue = false;
+
+                //Debug.Log("Click next dialogue " + nextDialogue.text + " CC:" + clickCount);
+                NextDialogue(nextDialogue,"Dmanager Update");
+            }
         }
     }
 
@@ -81,7 +93,8 @@ public class DialogueManager : MonoBehaviour
         rightSpeakerSprite.PlayAnimation(EDialogueSpriteAnim.SlideIn);
         leftSpeakerSprite.PlayAnimation(EDialogueSpriteAnim.SlideIn);
 
-        NextDialogue(PrepareDialogue(jsonFile));
+        NextDialogue(PrepareDialogue(jsonFile), "RunDialogue");
+        
     }
     private DialogueData PrepareDialogue(TextAsset jsonFile)
     {
@@ -148,7 +161,7 @@ public class DialogueManager : MonoBehaviour
         //Check itemin TempDict And assign Ref
         foreach (var item in Temp_AllJumptoID)
         {
-            //Debug.Log(item.Value);
+            //Debug.Log(item.Value);rund
             item.Key.nextNode = TempAllDialogueRef[item.Value];
         }
 
@@ -164,7 +177,8 @@ public class DialogueManager : MonoBehaviour
         }
         return firstDialogue;
     }
-    public void NextDialogue(DialogueData targetDialouge)
+
+    public void NextDialogue(DialogueData targetDialouge, string callFrom)
     {
         if (targetDialouge == null)
         {
@@ -177,7 +191,7 @@ public class DialogueManager : MonoBehaviour
             currentDialogueLine.FadeDown();
         }
 
-        Debug.Log("Run targetDialog -> " + targetDialouge.text);
+        //Debug.Log("Run targetDialog -> " + targetDialouge.text);
 
         AddDialogueLine(targetDialouge.speaker, targetDialouge.text, targetDialouge.posIndex);
 
@@ -187,8 +201,8 @@ public class DialogueManager : MonoBehaviour
             isSelectingChoice = true;
             StartCoroutine(ShowChoice(targetDialouge));
         }
-
         nextDialogue = targetDialouge.nextNode;
+        isAllowNextDialogue = true;
     }
 
     public IEnumerator ShowChoice(DialogueData targetDialouge)
@@ -216,6 +230,8 @@ public class DialogueManager : MonoBehaviour
         {
             Destroy(child.gameObject);
         }
+
+        BtnAreaEvent.GetComponent<Button>().interactable = true;
     }
 
     public void AddDialogueLine(string speaker, string text, int posIndex)
@@ -236,6 +252,7 @@ public class DialogueManager : MonoBehaviour
             Destroy(child.gameObject);
         }
         isSelectingChoice = false;
+        Debug.Log("isSelectingChoice set F : " + isSelectingChoice);
     }
 
     //public void DebugPrintDialogue(DialogueData startDialogue)

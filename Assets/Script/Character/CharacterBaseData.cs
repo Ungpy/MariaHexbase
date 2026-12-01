@@ -68,7 +68,6 @@ public class BaseCharacter
         pAtk.SetMaxValue( ((attr.STR / 2) + (attr.DEX / 5)) * race.PATK_Multi + (currentLevel * race.PATK_Multi * 0.2f));
         mAtk.SetMaxValue( ((attr.INT / 2) + (attr.DEX / 5)) * race.MATK_Multi + (currentLevel * race.MATK_Multi * 0.2f));
 
-
     }
 
     

@@ -15,7 +15,7 @@ public class DialogueChoice : MonoBehaviour
     {
         if (nextNode != null)
         {
-            DialogueManager.dialogueManager.NextDialogue(nextNode);
+            DialogueManager.dialogueManager.NextDialogue(nextNode, "BTNClick");
             DialogueManager.dialogueManager.ClearChoice();
         }
         else

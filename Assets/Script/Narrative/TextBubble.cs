@@ -160,23 +160,4 @@ public class TextBubble : MonoBehaviour
         sizedUpCoroutine = StartCoroutine(SizedUp(text));
     }
 
-    //public void ChoiceSetup(DialogueChoiceData choice)
-    //{
-    //    Setup("", choice.text);
-    //    this.nextNode = choice.nextNode;
-    //}
-
-    //public void BTNClick()
-    //{
-    //    if (nextNode != null)
-    //    {
-    //        DialogueManager.dialogueManager.RunDialogue(nextNode);
-    //        DialogueManager.dialogueManager.ClearChoice();
-    //    }
-    //    else
-    //    {
-    //        Debug.Log("Nextnode is null");
-    //    }
-    //}
-
 }

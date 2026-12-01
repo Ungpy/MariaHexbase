@@ -13,7 +13,7 @@ public class DialogueLine : MonoBehaviour
         dialogueBox.Setup(text);
         speakerBox.Setup(speaker);
 
-        Debug.Log("PosIndeex " + posIndex);
+        //Debug.Log("PosIndeex " + posIndex);
         if(posIndex == 0)
         {
             gameObject.GetComponent<VerticalLayoutGroup>().childAlignment = TextAnchor.LowerRight;
