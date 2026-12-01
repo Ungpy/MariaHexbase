@@ -50,8 +50,12 @@ public class LocationManager : MonoBehaviour
     {
         ChangeBackground(targetLocation.bgImage);
     }
-    public void ChangeBackground(Sprite sprite)
+    private void ChangeBackground(Sprite sprite)
     {
         sceneBGImage.GetComponent<SpriteRenderer>().sprite = sprite;
+    }
+    public void AddDialougeEvent(string DialoueID)
+    {
+
     }
 }

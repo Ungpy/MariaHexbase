@@ -1,6 +1,14 @@
 using UnityEngine;
+//************* ระวังค่า Enum เปลี่ยน ถ้าเกิดเราไป Assign ค่าผ่าน inspector *************
+//************* ค่า Enum จะมีลำดับของมันอยู่แล้ว ถ้าเกิดเราเพิ่มตัวใหม่เข้าไปแทรกตำแหน่งของตัวที่มีอยู่จะทำให้เกิดการเคลื่อนได้ *************
 
 //public enum EMenuBtn { None, Inventory, Party, ESC}
 public enum EMainUI { None, MainMenu, Inventory, Party, ESC}
 
 public enum EDialogueSpriteAnim { None, SlideIn, SlideOut, Shake, Jump }
+
+public enum ETestto { A1,B08,B1,B2,C1,D1 }
+
+public enum ClassType { none = 0, attack = 100, defense = 101, support = 102, magic = 103 }
+
+public enum EAttributeV2 { STR = 1, INT = 2, DEX = 3}

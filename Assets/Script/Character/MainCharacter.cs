@@ -4,9 +4,11 @@ using UnityEngine.EventSystems;
 
 public class MainCharacter : MonoBehaviour, IPointerEnterHandler
 {
-    CharacterData charData = new CharacterData(-1, "MisaMMM", ClassType.magic, new AttributeData(10f, 10f, 10f, 10f, 10f));
+    [SerializeField] BaseCharacter charData = new BaseCharacter(0, "MisaMMM", ClassType.magic, new AttributeV2());
+    public BaseCharacter character => charData;
 
-    public event Action<CharacterData> OnStatChange;
+    public event Action<BaseCharacter> OnStatChange;
+
 
     private void Start()
     {
@@ -14,6 +16,25 @@ public class MainCharacter : MonoBehaviour, IPointerEnterHandler
         {
             OnStatChange(charData);
         }
+
+    }
+
+    private void StatsChange()
+    {
+
+    }
+
+    public void AddSTR()
+    {
+        charData.Attr.Modify(EAttributeV2.STR, 1);
+    }
+    public void AddINT()
+    {
+        charData.Attr.Modify(EAttributeV2.INT, 1);
+    }
+    public void AddDEX()
+    {
+        charData.Attr.Modify(EAttributeV2.DEX, 1);
     }
 
     //private void OnMouseEnter()
@@ -28,4 +49,5 @@ public class MainCharacter : MonoBehaviour, IPointerEnterHandler
         //UIManager.Instance.StatsChange(charData);
         Debug.Log("MouseENter");
     }
+
 }

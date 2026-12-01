@@ -13,6 +13,9 @@ public class MainCharacterUI : MonoBehaviour
     [SerializeField] TMP_Text MoodTxt;
     [SerializeField] TMP_Text LevelTxt;
     [SerializeField] TMP_Text ExpTxt;
+    [SerializeField] TMP_Text STRTxt;
+    [SerializeField] TMP_Text INTTxt;
+    [SerializeField] TMP_Text DEXTxt;
 
     [SerializeField] MainCharacter mainCharacter;
 
@@ -21,6 +24,9 @@ public class MainCharacterUI : MonoBehaviour
     {
         //ฟังว่าถ้ามี OnStatsChange มาก็ให้ทำ RefreshText
         mainCharacter.OnStatChange += RefreshText;
+        mainCharacter.character.Attr.OnSTRModify += (_) => RefreshText();
+        mainCharacter.character.Attr.OnINTModify += (_) => RefreshText();
+        mainCharacter.character.Attr.OnDEXModify += (_) => RefreshText();
     }
 
     // Update is called once per frame
@@ -34,18 +40,26 @@ public class MainCharacterUI : MonoBehaviour
 
     }
 
-    private void RefreshText(CharacterData charData)
+    private void RefreshText(BaseCharacter charData)
     {
-        NameTxt.text = charData.Getname();
+        NameTxt.text = charData.Name;
         HPTxt.text = "Health  " + charData.Health.Current.ToString() + "/" + charData.Health.Max.ToString();
         MPTxt.text = "Mana   " + charData.Mana.Current.ToString() + "/" + charData.Mana.Max.ToString();
         StaminaTxt.text = "Stamina " + charData.Stamina.Current.ToString() + "/" + charData.Stamina.Max.ToString();
         MoodTxt.text = "Mood   " + charData.Mood.Current.ToString() + "/" + charData.Mood.Max.ToString();
+
+        STRTxt.text = "STR: " + charData.Attr.STR;
+        INTTxt.text = "INT: " + charData.Attr.INT;
+        DEXTxt.text = "DEX: " + charData.Attr.DEX;
         //LevelTxt.text = "Level " + charData.leve
         //ExpTxt.text = "Exp " + charData.Health.Current.ToString();
     }
+    private void RefreshText()
+    {
+        RefreshText(mainCharacter.character);
+    }
 
-    public void MyInitialize(CharacterData refCharActor)
+    public void MyInitialize(BaseCharacter refCharActor)
     {
         //this.characterActor = refCharActor;
         //this.attr = characterActor.GetAttribute();

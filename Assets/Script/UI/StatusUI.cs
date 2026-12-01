@@ -10,7 +10,7 @@ public class StatusUI : MonoBehaviour
     [SerializeField] TMP_Text SpeedText;
     [SerializeField] TMP_Text ArmourText;
 
-    [SerializeField] CharacterData characterActor;
+    [SerializeField] BaseCharacter characterActor;
     [SerializeField] AttributeData attr;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -33,7 +33,7 @@ public class StatusUI : MonoBehaviour
 
     }
 
-    public void MyInitialize(CharacterData refCharActor)
+    public void MyInitialize(BaseCharacter refCharActor)
     {
         //this.characterActor = refCharActor;
         //this.attr = characterActor.GetAttribute();

@@ -1,20 +1,30 @@
+using System;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public enum ClassType { attack, defense, support, magic }
+
 
 [System.Serializable]
-public class CharacterData
+public class BaseCharacter
 {
     [SerializeField] private int id = -1;
     [SerializeField] private string name = "Default name";
-    [SerializeField] private ClassType classType = ClassType.attack;
-    [SerializeField] private AttributeData attr = new AttributeData(10f, 10f, 10f, 10f, 10f);
+    public string Name => name;
+    [SerializeField] private RaceSO race;
+    [SerializeField] private ClassType classType = ClassType.none;
+    [SerializeField] private AttributeV2 attr = new AttributeV2();
 
-    [SerializeField] private StatData health = new StatData(20f,40f);
-    [SerializeField] private StatData mana = new StatData(30f,120f);
-    [SerializeField] private StatData stamina = new StatData(10f,20f);
-    [SerializeField] private StatData mood = new StatData(50f,60f);
+    public AttributeV2 Attr => attr;
+    //[SerializeField] private AttributeData attr = new AttributeData(10f, 10f, 10f, 10f, 10f);
+
+    //------------------------------------------------------------------------
+
+    [SerializeField] private StatData health = new StatData();
+    [SerializeField] private StatData mana = new StatData();
+    [SerializeField] private StatData pAtk = new StatData();
+    [SerializeField] private StatData mAtk = new StatData();
+    [SerializeField] private StatData stamina = new StatData();
+    [SerializeField] private StatData mood = new StatData();
 
     public StatData Health => health;
     public StatData Mana => mana;
@@ -27,32 +37,98 @@ public class CharacterData
     [SerializeField] private int currentLevel;
 
 
-    public CharacterData(int id, string name, ClassType classType, AttributeData attr)
+    public BaseCharacter(int id, string name, ClassType classType, AttributeV2 attr)
     {
         this.id = id;
         this.name = name;
         this.classType = classType;
         this.attr = attr;
+        Setup();
     }
-
-    public AttributeData GetAttribute()
+    public BaseCharacter(string name)
     {
-        return attr;
+        this.name = name;
+        Setup();
     }
 
-    public string Getname()
+    private void Setup()
     {
-        return name;
+        attr.OnSTRModify += (_) => RecalculateStatus();
+        attr.OnINTModify += (_) => RecalculateStatus();
+        attr.OnDEXModify += (_) => RecalculateStatus();
     }
-    //    HPtext.text = "HP: " + attr.Get(AttributeType.HP).ToString();
-    //    HPtext.text = "Physic Damage: " + attr.Get(AttributeType.PDamage).ToString();
-    //    HPtext.text = "Magic Damage: " + attr.Get(AttributeType.MDamage).ToString();
-    //    HPtext.text = "Speed: " + attr.Get(AttributeType.Speed).ToString();
-    //    HPtext.text = "Armour: " + attr.Get(AttributeType.Armour).ToString();
 
+    //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+    private void RecalculateStatus()
+    {
+        Debug.Log("RecalStats");
+        health.SetMaxValue(attr.STR * race.HP_Multi + (currentLevel * race.HP_Multi * 0.2f));
+        mana.SetMaxValue(attr.INT * race.MP_Multi + (currentLevel * race.MP_Multi * 0.2f));
+        pAtk.SetMaxValue( ((attr.STR / 2) + (attr.DEX / 5)) * race.PATK_Multi + (currentLevel * race.PATK_Multi * 0.2f));
+        mAtk.SetMaxValue( ((attr.INT / 2) + (attr.DEX / 5)) * race.MATK_Multi + (currentLevel * race.MATK_Multi * 0.2f));
+
+
+    }
+
+    
 }
 
 public enum AttributeType { HP, MDamage, PDamage, Speed, Armour }
+
+
+[System.Serializable]
+public class AttributeV2
+{
+    private int strength = 0;
+    private int intelligence = 0;
+    private int dexterity = 0;
+
+    public int STR => strength;
+    public int INT => intelligence;
+    public int DEX => dexterity;
+
+    public event Action<int> OnSTRModify;
+    public event Action<int> OnINTModify;
+    public event Action<int> OnDEXModify;
+
+    public int Modify(EAttributeV2 attr, int Value)
+    {
+        switch (attr)
+        {
+            case EAttributeV2.STR:
+                strength += Value;
+                if (OnSTRModify != null)
+                {
+                    OnSTRModify(strength);
+                }
+                return strength;
+
+            case EAttributeV2.INT:
+                intelligence += Value;
+                if (OnINTModify != null)
+                {
+                    OnINTModify(intelligence);
+                }
+                return intelligence;
+
+            case EAttributeV2.DEX:
+                dexterity += Value;
+                if (OnDEXModify != null)
+                {
+                    OnDEXModify(dexterity);
+                }
+                return dexterity;
+
+            default:
+                Debug.LogWarning("Modify AttributeV2 Has no Enum type");
+                return 0;
+
+        }
+    }
+}
+
+
 
 [System.Serializable]
 public class AttributeData
@@ -109,17 +185,23 @@ public class AttributeData
 [System.Serializable]
 public class StatData
 {
-    [SerializeField] private float current;
-    [SerializeField] private float max;
+    [SerializeField] private float current = 0f;
+    [SerializeField] private float max = 0f;
 
     public float Current => current;
     public float Max => max;
+
+    public StatData()
+    {
+
+    }
 
     public StatData(float current, float max)
     {
         this.current = current;
         this.max = max;
     }
+
 
     public void ModifyValue(float amount)
     {

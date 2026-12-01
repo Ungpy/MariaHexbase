@@ -27,8 +27,8 @@ public class UIManager : MonoBehaviour
         //mainCharacter.OnStatChange += ;
     }
 
-    //public event Action<CharacterData> OnStatsChange;
-    //public void StatsChange(CharacterData chardata)
+    //public event Action<BaseCharacter> OnStatsChange;
+    //public void StatsChange(BaseCharacter chardata)
     //{
     //    //ถ้ามีฟังก์ชั่นที่ฟังอยู่
     //    if (OnStatsChange != null)
@@ -37,7 +37,7 @@ public class UIManager : MonoBehaviour
     //    }
     //}
 
-    public void CreateEquipmentUI(CharacterData charData)
+    public void CreateEquipmentUI(BaseCharacter charData)
     {
         EquipmentUI = Instantiate(EquipmentUI_Prefab);
         EquipmentUI.GetComponent<StatusUI>().MyInitialize(charData);

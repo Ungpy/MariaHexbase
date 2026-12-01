@@ -7,5 +7,5 @@ public class LocationSO : ScriptableObject
 {
     public string locationName;
     public Sprite bgImage;
-    public GameObject Btn_Set;
+    //public GameObject Btn_Set;
 }
