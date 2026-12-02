@@ -3,29 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public enum EhexDirection {W,E,NE,NW,SE,SW };
-public struct AxialHex
+
+public class HexTile : MonoBehaviour
 {
-    // "q + r + s = 0" so "s = -q-r"
-    int q;
-    int r;
-    private int s;
-
-    public AxialHex(int q, int r)
-    {
-        this.q = q;
-        this.r = r;
-
-        this.s = -q - r;
-    }
-
-    public static AxialHex operator +(AxialHex a, AxialHex b)
-    {
-        return new AxialHex(a.q + b.q, a.r + b.r);
-    }
-}
-public class HexTile
-{
-    AxialHex hex;
+    public AxialHex hex = new AxialHex();
+    TileSO type;
     List<AxialHex> directionVector = new List<AxialHex>
     {
         new(0,-1),new(+1,-1),
@@ -37,9 +19,31 @@ public class HexTile
         //       SW(-1,1)  SE(0,1)
     };
 
+    
+
+}
+
+public struct AxialHex
+{
+    // "q + r + s = 0" so "s = -q-r"
+    public readonly int q;
+    public readonly int r;
+    private int s => -q-r;
+
+    public AxialHex(int q, int r)
+    {
+        this.q = q;
+        this.r = r;
+    }
+
+    public static AxialHex operator +(AxialHex a, AxialHex b)
+    {
+        return new AxialHex(a.q + b.q, a.r + b.r);
+    }
+
     public AxialHex GetDirection(EhexDirection dir)
     {
-        switch(dir)
+        switch (dir)
         {
             case EhexDirection.E:
                 return new(0, 1);
@@ -54,14 +58,15 @@ public class HexTile
             case EhexDirection.SW:
                 return new(-1, 1);
             default:
-                return new(0,0);
+                return new(0, 0);
         }
-            
+
     }
+
+
 
     public AxialHex GetNeighbor(EhexDirection dir)
     {
-        return hex + GetDirection(dir);
+        return this + GetDirection(dir);
     }
-
 }
