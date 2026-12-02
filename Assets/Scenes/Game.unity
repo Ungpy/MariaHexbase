@@ -358,9 +358,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -8916577697284087732, guid: 1ef8652999496134ea4e3f72c0cefd31, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4752117317261675535, guid: 1ef8652999496134ea4e3f72c0cefd31, type: 3}
       propertyPath: m_Name
       value: Hexagon Point Top (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5785684748759196306, guid: 1ef8652999496134ea4e3f72c0cefd31, type: 3}
+      propertyPath: m_FlipX
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7281334885589990081, guid: 1ef8652999496134ea4e3f72c0cefd31, type: 3}
       propertyPath: m_Enabled

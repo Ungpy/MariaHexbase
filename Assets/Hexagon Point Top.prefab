@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5785684748759196306}
   - component: {fileID: 8074275352598074760}
   - component: {fileID: 7281334885589990081}
+  - component: {fileID: -8916577697284087732}
   m_Layer: 0
   m_Name: Hexagon Point Top
   m_TagString: Untagged
@@ -159,3 +160,18 @@ PolygonCollider2D:
       - {x: 0.43359375, y: 0.25}
       - {x: 0, y: 0.5}
   m_UseDelaunayMesh: 1
+--- !u!114 &-8916577697284087732
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4752117317261675535}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 25, y: -55}
+  m_UseGraphicAlpha: 1

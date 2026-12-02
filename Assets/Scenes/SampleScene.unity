@@ -5315,11 +5315,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1284217794}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 891, y: -540}
+  m_SizeDelta: {x: 235.4, y: 527.5}
+  m_Pivot: {x: 1, y: 0}
 --- !u!114 &1686175437
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5342,7 +5342,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 60565392857161449, guid: 3b22674bf17e4b54abea6911968eb7bd, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -5726,6 +5726,7 @@ MonoBehaviour:
   prefab_DialogueLine: {fileID: 7549116505366410384, guid: f38bb36772d7b404b85ffa79e06cf345, type: 3}
   prefab_DialogueChoice: {fileID: 1010137223376208363, guid: b3e914a949643f94d8a759d5b75338aa, type: 3}
   targetJsonFile: {fileID: 4900000, guid: a4e309fc6610010468ec69795cb851ca, type: 3}
+  BtnAreaEvent: {fileID: 2044587065}
 --- !u!1 &1922038016
 GameObject:
   m_ObjectHideFlags: 0
@@ -6429,6 +6430,18 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 4900000, guid: a4e309fc6610010468ec69795cb851ca, type: 3}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.TextAsset, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2044587068}
+        m_TargetAssemblyTypeName: UnityEngine.UI.Button, UnityEngine.UI
+        m_MethodName: set_interactable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 

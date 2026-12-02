@@ -15,7 +15,7 @@ public class SelectTile : MonoBehaviour
     }
     private void OnMouseEnter()
     {
-        spriteRenderer.color = Color.red;
+        spriteRenderer.color = Color.mistyRose;
         Debug.Log("Mouse Hover");
     }
     private void OnMouseExit()
