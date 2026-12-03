@@ -8,9 +8,13 @@ public enum EhexDirection {W,E,NE,NW,SE,SW };
 public class HexTile : MonoBehaviour
 {
     [SerializeField] public AxialHex hex = new AxialHex();
-    TileSO tileType;
-    
-    List<AxialHex> directionVector = new List<AxialHex>
+    private TileSO tileType;
+    private SpriteRenderer mainSprite;
+    private SpriteRenderer overlaySprite;
+    private GameObject overlayChild;
+
+
+    List <AxialHex> directionVector = new List<AxialHex>
     {
         new(0,-1),new(+1,-1),
         new(1,0),new(0,1),
@@ -27,11 +31,44 @@ public class HexTile : MonoBehaviour
         hex.r = r;
     }
 
+
+
+    private void Awake()
+    {
+        mainSprite = this.gameObject.GetComponent<SpriteRenderer>();
+        overlayChild = this.gameObject.transform.GetChild(0).gameObject;
+        overlaySprite = overlayChild.GetComponent<SpriteRenderer>();
+    }
     private void Start()
     {
+        overlayChild.SetActive(false);
     }
-
-
+    private void OnMouseEnter()
+    {
+        overlayChild.SetActive(true);
+        overlaySprite.color = TileManager.Instance.OverlayColor[1];
+    }
+    private void OnMouseExit()
+    {
+        overlaySprite.color = TileManager.Instance.OverlayColor[0];
+        overlayChild.SetActive(false);
+    }
+    private void OnMouseUp()
+    {
+        if(TileManager.Instance.SelectedCharacterTile != null)
+        {
+            TileManager.Instance.MoveCharacter(this);
+        }
+        //Instantiate(TileManager.Instance.prefab_characterTile);
+    }
+    public void SetOverlayColor(Color col)
+    {
+        overlaySprite.color = col;
+    }
+    public void SetColor(Color col)
+    {
+        mainSprite.color = col;
+    }
 }
 
 [System.Serializable]

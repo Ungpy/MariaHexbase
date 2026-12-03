@@ -258,6 +258,11 @@ MonoBehaviour:
   prefab_tile: {fileID: -9030612387015020905, guid: 1ef8652999496134ea4e3f72c0cefd31, type: 3}
   prefab_characterTile: {fileID: -6008183277239910951, guid: 40ad0e2e6a0e64e43ba92a1478c5caa2, type: 3}
   selectedCharacter: {fileID: 1195790350}
+  overlayColor:
+  - {r: 1, g: 1, b: 1, a: 0}
+  - {r: 0.9736136, g: 1, b: 0.7216981, a: 0.5019608}
+  - {r: 1, g: 0.6084906, b: 0.6084906, a: 0.5019608}
+  - {r: 0.4764151, g: 0.93479985, b: 1, a: 0.5019608}
 --- !u!1 &823948177
 GameObject:
   m_ObjectHideFlags: 0

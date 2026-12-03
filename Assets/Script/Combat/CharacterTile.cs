@@ -2,10 +2,14 @@ using UnityEngine;
 
 public class CharacterTile : HexTile
 {
-    private CharacterActor characterActor ;
+    [SerializeField] private CharacterActor characterActor ;
     public CharacterActor CharacterActor { 
         get => characterActor; 
-        set { characterActor.transform.position = gameObject.transform.position; } }
+        set {
+            characterActor = value;
+            characterActor.transform.position = gameObject.transform.position; 
+        } 
+    }
     //private Vector2 pivot;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -23,11 +27,24 @@ public class CharacterTile : HexTile
 
     public void setup(int q, int r, CharacterActor charActor)
     {
-        characterActor = charActor;
-        SetCharacterPos();
+        if(charActor != null)
+        {
+            characterActor = charActor;
+            SetCharacterPos();
+        }
+        else
+        {
+            Debug.Log("CharacterTile " + q + "," + r + " setup charActor is null");
+        }
+    }
+    private void OnMouseUp()
+    {
+        Debug.Log("CharacterTile Select...");
+        TileManager.Instance.SelectedCharacterTile = this;
+        //Instantiate(TileManager.Instance.prefab_characterTile);
     }
 
-    public void SetCharacterPos()
+    private void SetCharacterPos()
     {
         //Instantiate(characterActor.Sprite, gameObject.transform);
         characterActor.transform.position = gameObject.transform.position;
