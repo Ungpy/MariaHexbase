@@ -10,13 +10,13 @@ public class SelectTile : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
         if (spriteRenderer)
         {
-            Debug.Log("Success");
+            //Debug.Log("Success");
         }
     }
     private void OnMouseEnter()
     {
         spriteRenderer.color = Color.mistyRose;
-        Debug.Log("Mouse Hover");
+        //Debug.Log("Mouse Hover");
     }
     private void OnMouseExit()
     {
@@ -25,7 +25,11 @@ public class SelectTile : MonoBehaviour
 
     private void OnMouseUp()
     {
-        Instantiate(TileManager.Instance.prefab_characterTile, gameObject.transform.position, Quaternion.identity);
-        
+        HexTile tile = gameObject.GetComponent<HexTile>();
+        CharacterTile charTile = Instantiate(TileManager.Instance.prefab_characterTile, gameObject.transform.position, Quaternion.identity);
+        charTile.setup(tile.hex.q , tile.hex.r, TileManager.Instance.selectedCharacter);
+
+        //Instantiate(TileManager.Instance.prefab_characterTile);
+
     }
 }

@@ -10,7 +10,19 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4752117317261675535, guid: 1ef8652999496134ea4e3f72c0cefd31, type: 3}
       propertyPath: m_Name
-      value: Hexagon Point Top Variant
+      value: HexCharacterTile
+      objectReference: {fileID: 0}
+    - target: {fileID: 5785684748759196306, guid: 1ef8652999496134ea4e3f72c0cefd31, type: 3}
+      propertyPath: m_Color.b
+      value: 0.3254717
+      objectReference: {fileID: 0}
+    - target: {fileID: 5785684748759196306, guid: 1ef8652999496134ea4e3f72c0cefd31, type: 3}
+      propertyPath: m_Color.g
+      value: 0.3254717
+      objectReference: {fileID: 0}
+    - target: {fileID: 5785684748759196306, guid: 1ef8652999496134ea4e3f72c0cefd31, type: 3}
+      propertyPath: m_Color.r
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7990185217163959856, guid: 1ef8652999496134ea4e3f72c0cefd31, type: 3}
       propertyPath: m_LocalPosition.x

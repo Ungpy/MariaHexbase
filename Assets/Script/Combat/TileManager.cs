@@ -19,7 +19,14 @@ public class TileManager : MonoBehaviour
 
     private void Awake()
     {
-        
+        if(TileManager.Instance != null)
+        {
+            Destroy(gameObject);
+        }
+        else
+        {
+            TileManager.Instance = this;
+        }
     }
     void Start()
     {
