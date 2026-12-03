@@ -1,6 +1,7 @@
 using System;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.U2D;
 
 
 
@@ -11,6 +12,8 @@ public class BaseCharacter
     [SerializeField] private string name = "Default name";
     public string Name => name;
     [SerializeField] private RaceSO race;
+    [SerializeField] private Sprite sprite;
+    public Sprite Sprite => sprite;
     [SerializeField] private ClassType classType = ClassType.none;
     [SerializeField] private AttributeV2 attr = new AttributeV2();
 

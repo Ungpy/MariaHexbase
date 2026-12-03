@@ -22,4 +22,10 @@ public class SelectTile : MonoBehaviour
     {
         spriteRenderer.color = Color.white;
     }
+
+    private void OnMouseUp()
+    {
+        Instantiate(TileManager.Instance.prefab_characterTile, gameObject.transform.position, Quaternion.identity);
+        
+    }
 }

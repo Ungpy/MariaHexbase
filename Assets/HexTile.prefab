@@ -11,10 +11,11 @@ GameObject:
   - component: {fileID: 7990185217163959856}
   - component: {fileID: 5785684748759196306}
   - component: {fileID: 8074275352598074760}
+  - component: {fileID: -9030612387015020905}
   - component: {fileID: 7281334885589990081}
   - component: {fileID: -8916577697284087732}
   m_Layer: 0
-  m_Name: Hexagon Point Top
+  m_Name: HexTile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -107,6 +108,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd9bbfc87d781b746beeea1365693b90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectTile
+--- !u!114 &-9030612387015020905
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4752117317261675535}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc82f369d767dc744b715711cac5e2e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HexTile
 --- !u!60 &7281334885589990081
 PolygonCollider2D:
   m_ObjectHideFlags: 0

@@ -1,13 +1,15 @@
 using NUnit.Framework;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public enum EhexDirection {W,E,NE,NW,SE,SW };
 
 public class HexTile : MonoBehaviour
 {
-    public AxialHex hex = new AxialHex();
-    TileSO type;
+    [SerializeField] public AxialHex hex = new AxialHex();
+    TileSO tileType;
+    
     List<AxialHex> directionVector = new List<AxialHex>
     {
         new(0,-1),new(+1,-1),
@@ -19,16 +21,26 @@ public class HexTile : MonoBehaviour
         //       SW(-1,1)  SE(0,1)
     };
 
-    
+    public void Setup(int q, int r)
+    {
+        hex.q = q;
+        hex.r = r;
+    }
+
+    private void Start()
+    {
+    }
+
 
 }
 
+[System.Serializable]
 public struct AxialHex
 {
     // "q + r + s = 0" so "s = -q-r"
-    public readonly int q;
-    public readonly int r;
+    public int q,r;
     private int s => -q-r;
+
 
     public AxialHex(int q, int r)
     {
