@@ -30,6 +30,8 @@ public class CharacterTile : HexTile
         if(charActor != null)
         {
             characterActor = charActor;
+            hex.q = q;
+            hex.r = r;
             SetCharacterPos();
         }
         else

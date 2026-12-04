@@ -4,6 +4,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 
 public enum EhexDirection {W,E,NE,NW,SE,SW };
+public enum EhexState {Idle = 0,Highlight = 1 };
 
 public class HexTile : MonoBehaviour
 {
@@ -12,18 +13,10 @@ public class HexTile : MonoBehaviour
     private SpriteRenderer mainSprite;
     private SpriteRenderer overlaySprite;
     private GameObject overlayChild;
+    private EhexState state = EhexState.Idle;
 
 
-    List <AxialHex> directionVector = new List<AxialHex>
-    {
-        new(0,-1),new(+1,-1),
-        new(1,0),new(0,1),
-        new(-1,1),new(-1,0),
-
-        //       NW(0,-1)  NE(+1,-1)      ภาพเพื่อให้เข้าใจทิศทาง q r ง่ายขึ้น
-        //     W(-1,0)   (C)    E(1,0)
-        //       SW(-1,1)  SE(0,1)
-    };
+    
 
     public void Setup(int q, int r)
     {
@@ -45,13 +38,19 @@ public class HexTile : MonoBehaviour
     }
     private void OnMouseEnter()
     {
-        overlayChild.SetActive(true);
-        overlaySprite.color = TileManager.Instance.OverlayColor[1];
+        if(state == EhexState.Idle)
+        {
+            SetOverlayColor(TileManager.Instance.OverlayColor[1]);
+        }
     }
     private void OnMouseExit()
     {
-        overlaySprite.color = TileManager.Instance.OverlayColor[0];
-        overlayChild.SetActive(false);
+        //if()
+        if (state == EhexState.Idle)
+        {
+            RemoveOverlayColor();
+            Debug.Log(hex.q + " " + hex.r + " MouseExit");
+        }
     }
     private void OnMouseUp()
     {
@@ -63,12 +62,49 @@ public class HexTile : MonoBehaviour
     }
     public void SetOverlayColor(Color col)
     {
+        overlayChild.SetActive(true);
         overlaySprite.color = col;
+    }
+    public void RemoveOverlayColor()
+    {
+        overlayChild.SetActive(false);
     }
     public void SetColor(Color col)
     {
         mainSprite.color = col;
     }
+    public void PermanentHighlight(Color col)
+    {
+        SetOverlayColor(col);
+        state = EhexState.Highlight;
+    }
+    public void RemoveHighlight()
+    {
+        RemoveOverlayColor();
+        state = EhexState.Idle;
+    }
+
+    public List<AxialHex> GetNeighbor()
+    {
+        List<AxialHex> directionVector = new List<AxialHex>
+        {
+            new(0,-1),new(+1,-1),
+            new(1,0),new(0,1),
+            new(-1,1),new(-1,0),
+
+            //       NW(0,-1)  NE(+1,-1)      ภาพเพื่อให้เข้าใจทิศทาง q r ง่ายขึ้น
+            //     W(-1,0)   (C)    E(1,0)
+            //       SW(-1,1)  SE(0,1)
+        };
+
+        List<AxialHex> outNBList = new List<AxialHex>();
+        foreach (var item in directionVector)
+        {
+            outNBList.Add(hex + item);
+        }
+
+        return outNBList;
+    } 
 }
 
 [System.Serializable]
