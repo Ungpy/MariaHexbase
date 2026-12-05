@@ -1,6 +1,6 @@
-using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
+using static UnityEngine.Rendering.DebugUI;
 
 public class TileManager : MonoBehaviour
 {
@@ -27,57 +27,13 @@ public class TileManager : MonoBehaviour
         //1.ถ้ามีเลือกอยู่แล้วหรือไม่ได้เลือกมาก่อนให้เปลี่ยนเป็นตัวใหม่
         //2.ถ้าเลือกตัวเดิมซ้ำแปลว่าจะยกเลิก
         set {
-            //if (selectedCharacterTile == value || value == null)//ถ้าเลือกตัวเดิม หรือ ยกเลิกการเลือก
-            //{
-            //    //ยกเลิกการเลือก
-            //    selectedCharacter = null;
-            //    selectedCharacterTile.SetColor(Color.red);
-            //    selectedCharacterTile = null;
-            //    Debug.Log("CharacterTile cancle Select");
-            //}
-            //else //ถ้าเลือกตัวใหม่
-            //{
-            //    if (selectedCharacterTile != null) //ถ้าเคยเลือกไว้แล้ว
-            //    {
-            //        //ยกเลิกการเลือก
-            //        selectedCharacter = null;
-            //        selectedCharacterTile.SetColor(Color.red);
-            //        selectedCharacterTile = null;
-            //    }
-
-            //    //แล้วก็เลือก
-            //    selectedCharacterTile = value;
-            //    selectedCharacter = selectedCharacterTile.CharacterActor;
-            //    selectedCharacterTile.SetColor(Color.azure);
-            //    Debug.Log("CharacterTile Selected");
-
-            //}
-
             if(selectedCharacterTile != null) //เคลียค่าตลอด
-            {
-                selectedCharacter = null;
-                selectedCharacterTile.SetColor(Color.red);
-                //selectedCharacterTile = null;
-                Debug.Log("CharacterTile cancle Select");
-                foreach (var item in tempHL)
-                {
-                    item.RemoveHighlight();
-                }
-                tempHL.Clear();
-            }
+            {   ClearCharacterTile();}
 
             if (selectedCharacterTile != value && value != null) //อยากเซ็ทค่าเป็นตัวใหม่
-            {
-                selectedCharacterTile = value;
-                selectedCharacter = selectedCharacterTile.CharacterActor;
-                selectedCharacterTile.SetColor(Color.azure);
-                Debug.Log("CharacterTile Selected");
-                HLNB(selectedCharacterTile);
-            }
-            else
-            {
-                selectedCharacterTile = null;
-            }
+            {   SelectCharacterTile(value);}
+            else //เคลียค่าตลอด
+            {   selectedCharacterTile = null;}
             
         }
     }
@@ -88,6 +44,7 @@ public class TileManager : MonoBehaviour
     private Dictionary<AxialHex, HexTile> TileDict = new Dictionary<AxialHex, HexTile>();
 
     private List<HexTile> tempHL = new List<HexTile>();
+    private List<HexTile> currentReachable = new List<HexTile>();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
@@ -112,7 +69,7 @@ public class TileManager : MonoBehaviour
 
         CreateHexTile(mapRadius);
 
-        AssignCharacterToTile();
+        AllCharacterToRandomTile();
     }
 
     private void CreateHexTile(int radius)
@@ -133,12 +90,38 @@ public class TileManager : MonoBehaviour
         }
     }
 
-    private void neighbor()
+    private HashSet<AxialHex> GetReachable(AxialHex center, int range)
     {
-        
+        HashSet<AxialHex> visited = new HashSet<AxialHex>();
+        List<List<AxialHex>> ringTile = new List<List<AxialHex>>();
+
+        visited.Add(center);
+        ringTile.Add(new List<AxialHex>{center}); //เริ่มหาจากจุดตั้งต้น
+
+        for(int i = 1; i <= range; i++) //เพิ่มวงค้นหาตามระยะทาง
+        {
+            Debug.Log("i = " + i);
+            ringTile.Add(new List<AxialHex>());
+            foreach (var item in ringTile[i-1]) //หาจุดต่อไปที่สามารถไปได้ จากวงที่มีอยู่แล้วชั้นที่แล้ว
+            {
+                Debug.Log("item " + item.q + " " + item.r);
+
+                List<AxialHex> neighbor = item.GetAllNeighbors();
+                foreach (var item2 in neighbor)
+                {
+                    if (!visited.Contains(item2) && TileDict.TryGetValue(item2, out HexTile targetTile) && targetTile.MoveConstrain != ETileMoveConstrain.UnMoveable)
+                    {
+                        visited.Add(item2);
+                        ringTile[i].Add(item2);
+                    }
+                }
+            }
+        }
+
+        return visited;
     }
 
-    private void AssignCharacterToTile()
+    private void AllCharacterToRandomTile()
     {
         foreach (CharacterActor target in characterInBattle)
         {
@@ -148,8 +131,8 @@ public class TileManager : MonoBehaviour
             //จะสุ่มค่าใหม่ถ้า Tile(q,r) ไม่มีจริง หรือ Tile นั้นเป็น Character Tile 
             while (!TileDict.TryGetValue(new(qq, rr), out HexTile tile) || tile is CharacterTile) 
             {
-                qq = Random.Range(-mapRadius, mapRadius);
-                rr = Random.Range(-mapRadius, mapRadius);
+                qq = Random.Range(-mapRadius, mapRadius+1);
+                rr = Random.Range(-mapRadius, mapRadius+1);
             }
             ToCharacterTile(TileDict[new(qq, rr)], target);
         }
@@ -157,11 +140,14 @@ public class TileManager : MonoBehaviour
     }
     public void MoveCharacter(HexTile tile)
     {
-        ToCharacterTile(tile, selectedCharacter);
-        if(SelectedCharacterTile != null)
+        if (currentReachable.Contains(tile))
         {
-            ToHexTile(SelectedCharacterTile);
-            SelectedCharacterTile = null;
+            ToCharacterTile(tile, selectedCharacter);
+            if (SelectedCharacterTile != null)
+            {
+                ToHexTile(SelectedCharacterTile);
+                SelectedCharacterTile = null;
+            }
         }
     }
     public void ToCharacterTile(HexTile tile, CharacterActor character)
@@ -169,19 +155,19 @@ public class TileManager : MonoBehaviour
         int q = tile.hex.q;
         int r = tile.hex.r;
 
-        if (selectedCharacter != null)
-        {
-            CharacterTile charTile = Instantiate(TileManager.Instance.prefab_characterTile, tile.transform.position, Quaternion.identity);
-            charTile.setup(q, r, character);
-            Destroy(tile.gameObject);
-            TileDict[new(q, r)] = charTile;
-            //TileDict.Add(new(q, r), charTile);
-        }
-        else
+        if (character != null)
         {
             Debug.LogWarning("selectedCharacter is null");
+            return;
         }
-        
+
+        CharacterTile charTile = Instantiate(TileManager.Instance.prefab_characterTile, tile.transform.position, Quaternion.identity);
+        charTile.setup(q, r, character);
+        Destroy(tile.gameObject);
+        TileDict[new(q, r)] = charTile;
+        //TileDict.Add(new(q, r), charTile);
+        return;
+
     }
     public void ToHexTile(CharacterTile charTile)
     {
@@ -195,17 +181,48 @@ public class TileManager : MonoBehaviour
         //TileDict.Add(new(q, r), tile);
     }
 
-    public void HLNB(HexTile hextile)
+    public void HighlightTiles(List<HexTile> hextile)
     {
-        foreach (var item in hextile.GetNeighbor())
+        foreach (var item in hextile)
         {
-            Debug.Log(item.q + " " + item.r);
-            if (TileDict.ContainsKey(item))
+            //Debug.Log(item.hex.q + " " + item.hex.r);
+            if (TileDict.ContainsKey(item.hex))
             {
-                HexTile targetHextile = TileDict[item];
+                HexTile targetHextile = TileDict[item.hex];
                 targetHextile.PermanentHighlight(overlayColor[3]);
                 tempHL.Add(targetHextile);
             }
         }
     }
+    private void ClearCharacterTile()
+    {
+        selectedCharacter = null;
+        selectedCharacterTile.SetColor(Color.red);
+        //selectedCharacterTile = null;
+        Debug.Log("CharacterTile cancle Select");
+        foreach (var item in tempHL)
+        {
+            item.RemoveHighlight();
+        }
+        tempHL.Clear();
+        currentReachable.Clear();
+    }
+    private void SelectCharacterTile(CharacterTile value)
+    {
+        selectedCharacterTile = value;
+        selectedCharacter = selectedCharacterTile.CharacterActor;
+        selectedCharacterTile.SetColor(Color.azure);
+        Debug.Log("CharacterTile Selected");
+
+        //List<HexTile> ReachableTile = new List<HexTile>();
+        foreach (var item in GetReachable(selectedCharacterTile.hex, 2))
+        {
+            Debug.Log("ReachableTile " + item.q + " " + item.r);
+            currentReachable.Add(TileDict[item]);
+        }
+        HighlightTiles(currentReachable);
+
+        //HLNB(selectedCharacterTile);
+    }
+
 }

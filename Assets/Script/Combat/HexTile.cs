@@ -5,6 +5,7 @@ using UnityEngine;
 
 public enum EhexDirection {W,E,NE,NW,SE,SW };
 public enum EhexState {Idle = 0,Highlight = 1 };
+public enum ETileMoveConstrain { Moveable = 0, UnMoveable = 1 };
 
 public class HexTile : MonoBehaviour
 {
@@ -14,9 +15,11 @@ public class HexTile : MonoBehaviour
     private SpriteRenderer overlaySprite;
     private GameObject overlayChild;
     private EhexState state = EhexState.Idle;
+    [SerializeField] private ETileMoveConstrain moveConstrain = ETileMoveConstrain.Moveable;
+    public ETileMoveConstrain MoveConstrain => moveConstrain;
 
 
-    
+
 
     public void Setup(int q, int r)
     {
@@ -49,7 +52,7 @@ public class HexTile : MonoBehaviour
         if (state == EhexState.Idle)
         {
             RemoveOverlayColor();
-            Debug.Log(hex.q + " " + hex.r + " MouseExit");
+            //Debug.Log(hex.q + " " + hex.r + " MouseExit");
         }
     }
     private void OnMouseUp()
@@ -84,27 +87,7 @@ public class HexTile : MonoBehaviour
         state = EhexState.Idle;
     }
 
-    public List<AxialHex> GetNeighbor()
-    {
-        List<AxialHex> directionVector = new List<AxialHex>
-        {
-            new(0,-1),new(+1,-1),
-            new(1,0),new(0,1),
-            new(-1,1),new(-1,0),
-
-            //       NW(0,-1)  NE(+1,-1)      ภาพเพื่อให้เข้าใจทิศทาง q r ง่ายขึ้น
-            //     W(-1,0)   (C)    E(1,0)
-            //       SW(-1,1)  SE(0,1)
-        };
-
-        List<AxialHex> outNBList = new List<AxialHex>();
-        foreach (var item in directionVector)
-        {
-            outNBList.Add(hex + item);
-        }
-
-        return outNBList;
-    } 
+    
 }
 
 [System.Serializable]
@@ -153,5 +136,27 @@ public struct AxialHex
     public AxialHex GetNeighbor(EhexDirection dir)
     {
         return this + GetDirection(dir);
+    }
+
+    public List<AxialHex> GetAllNeighbors()
+    {
+        List<AxialHex> directionVector = new List<AxialHex>
+        {
+            new(0,-1),new(+1,-1),
+            new(1,0),new(0,1),
+            new(-1,1),new(-1,0),
+
+            //       NW(0,-1)  NE(+1,-1)      ภาพเพื่อให้เข้าใจทิศทาง q r ง่ายขึ้น
+            //     W(-1,0)   (C)    E(1,0)
+            //       SW(-1,1)  SE(0,1)
+        };
+
+        List<AxialHex> outNBList = new List<AxialHex>();
+        foreach (var item in directionVector)
+        {
+            outNBList.Add(this + item);
+        }
+
+        return outNBList;
     }
 }

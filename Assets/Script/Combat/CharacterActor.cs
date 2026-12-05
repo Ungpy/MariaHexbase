@@ -16,4 +16,8 @@ public class CharacterActor : MonoBehaviour
     {
 
     }
+    //public void Jump()
+    //{
+
+    //}
 }
