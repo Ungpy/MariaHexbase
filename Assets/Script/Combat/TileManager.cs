@@ -5,10 +5,6 @@ using static UnityEngine.Rendering.DebugUI;
 public class TileManager : MonoBehaviour
 {
     public static TileManager Instance;
-    //private float xOffset = 0.9f;
-    //private float yOffset = 0.78f;
-    //[SerializeField] private float maxCol;
-    //[SerializeField] private float maxRow;
     [SerializeField] public HexTile prefab_tile;
     [SerializeField] public CharacterTile prefab_characterTile;
     private int mapRadius = 4;
@@ -47,6 +43,7 @@ public class TileManager : MonoBehaviour
     private List<HexTile> currentReachable = new List<HexTile>();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+    
 
     private void Awake()
     {
@@ -61,18 +58,23 @@ public class TileManager : MonoBehaviour
     }
     void Start()
     {
+       //----- Event Binding ------ 
+
+
+       //--------------------------------------------------
+
         baseWidth = prefab_tile.GetComponent<SpriteRenderer>().size.x;
         baseHeight = prefab_tile.GetComponent<SpriteRenderer>().size.y;
 
         baseWidth += gap;
         baseHeight += gap;
 
-        CreateHexTile(mapRadius);
+        GenerateTile(mapRadius);
 
         AllCharacterToRandomTile();
     }
 
-    private void CreateHexTile(int radius)
+    private void GenerateTile(int radius)
     {
         for(int q= -radius; q<=radius; q++)
         {
@@ -82,10 +84,7 @@ public class TileManager : MonoBehaviour
             for (int r = rMin; r <= rMax; r++)
             {
 
-                HexTile tile = Instantiate(prefab_tile, new Vector3(baseWidth * (q + r/2f), ((3f / 4f) * baseHeight * -r) , 0f), Quaternion.identity);
-                tile.Setup(q, r);
-                //TileList.Add(tile);
-                TileDict.Add(new(q, r), tile);
+                CreateHexTile(q, r);
             }
         }
     }
@@ -140,7 +139,7 @@ public class TileManager : MonoBehaviour
     }
     public void MoveCharacter(HexTile tile)
     {
-        if (currentReachable.Contains(tile))
+        if (SelectedCharacterTile != null && currentReachable.Contains(tile))
         {
             ToCharacterTile(tile, selectedCharacter);
             if (SelectedCharacterTile != null)
@@ -155,7 +154,7 @@ public class TileManager : MonoBehaviour
         int q = tile.hex.q;
         int r = tile.hex.r;
 
-        if (character != null)
+        if (character == null)
         {
             Debug.LogWarning("selectedCharacter is null");
             return;
@@ -163,9 +162,11 @@ public class TileManager : MonoBehaviour
 
         CharacterTile charTile = Instantiate(TileManager.Instance.prefab_characterTile, tile.transform.position, Quaternion.identity);
         charTile.setup(q, r, character);
-        Destroy(tile.gameObject);
         TileDict[new(q, r)] = charTile;
-        //TileDict.Add(new(q, r), charTile);
+        charTile.OnClicked += HandleTileClick;
+
+        tile.OnClicked -= HandleTileClick;
+        Destroy(tile.gameObject);
         return;
 
     }
@@ -178,7 +179,48 @@ public class TileManager : MonoBehaviour
         tile.Setup(q, r);
         Destroy(charTile.gameObject);
         TileDict[new(q, r)] = tile;
-        //TileDict.Add(new(q, r), tile);
+        tile.OnClicked += HandleTileClick;
+    }
+    public void CreateHexTile(int q, int r)
+    {
+        //int q = hex.q;
+        //int r = hex.r;
+
+        HexTile tile = Instantiate(prefab_tile, new Vector3(baseWidth * (q + r / 2f), ((3f / 4f) * baseHeight * -r), 0f), Quaternion.identity);
+        tile.Setup(q, r);
+        TileDict.Add(new(q, r), tile);
+        tile.OnClicked += HandleTileClick; //----- Event Binding ------ 
+    }
+
+    private void HandleTileClick(HexTile tile)
+    {
+        if(tile is CharacterTile charTile) //เอาคลาสลูกขึ้นก่อนค่อยเป็นคลาสแม่นะจ้ะ เช็คว่าเป็นทีมเราหรือเปล่า
+        {
+            if(charTile.CharacterActor.Character.Team == 0) //Fix Later (Team Management) สลับตัวเลือก
+            {
+                SelectedCharacterTile = charTile;
+            }
+            else if(charTile.CharacterActor.Character.Team != 0 && SelectedCharacterTile != null)
+            {
+                AttackEnemy(SelectedCharacterTile.CharacterActor, charTile.CharacterActor); //โจมตี
+            }
+            
+        }
+        else if(tile is HexTile)
+        {
+            MoveCharacter(tile);
+        }
+    }
+
+    private void AttackEnemy(CharacterActor attacker, CharacterActor reciever)
+    {
+        reciever.Character.Health.ModifyValue( -1 * attacker.Character.PAtk);
+        attacker.HitTarget(reciever);
+        if (reciever.Character.Health.Current <= 0)
+        {
+            reciever.Died();
+        }
+        //StartCoroutine(attacker.HitAnimation(reciever));
     }
 
     public void HighlightTiles(List<HexTile> hextile)

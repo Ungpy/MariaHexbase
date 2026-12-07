@@ -15,14 +15,18 @@ public class CharacterTile : HexTile
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        //Vector2 tileSize = gameObject.GetComponent<SpriteRenderer>().size;
-        //pivot = new Vector2(tileSize.x / 2, tileSize.y * (1 / 4));
+        characterActor.OnDied += DelCharacter;
     }
 
     // Update is called once per frame
     void Update()
     {
         
+    }
+    private void DelCharacter()
+    {
+        characterActor.OnDied -= DelCharacter;
+        TileManager.Instance.ToHexTile(this);
     }
 
     public void setup(int q, int r, CharacterActor charActor)
@@ -39,12 +43,14 @@ public class CharacterTile : HexTile
             Debug.Log("CharacterTile " + q + "," + r + " setup charActor is null");
         }
     }
-    private void OnMouseUp()
-    {
-        Debug.Log("CharacterTile Select...");
-        TileManager.Instance.SelectedCharacterTile = this;
-        //Instantiate(TileManager.Instance.prefab_characterTile);
-    }
+
+
+    //private void OnMouseUp()
+    //{
+    //    Debug.Log("CharacterTile Select...");
+    //    TileManager.Instance.SelectedCharacterTile = this;
+    //    //Instantiate(TileManager.Instance.prefab_characterTile);
+    //}
 
     private void SetCharacterPos()
     {

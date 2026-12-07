@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using System;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -48,20 +49,24 @@ public class HexTile : MonoBehaviour
     }
     private void OnMouseExit()
     {
-        //if()
         if (state == EhexState.Idle)
         {
             RemoveOverlayColor();
-            //Debug.Log(hex.q + " " + hex.r + " MouseExit");
         }
     }
+
+    public event Action<HexTile> OnClicked;
     private void OnMouseUp()
     {
-        if(TileManager.Instance.SelectedCharacterTile != null)
-        {
-            TileManager.Instance.MoveCharacter(this);
-        }
-        //Instantiate(TileManager.Instance.prefab_characterTile);
+        //Debug.Log("Mouse UPP");
+        OnClicked?.Invoke(this);
+    }
+
+
+
+    public void SetColor(Color col)
+    {
+        mainSprite.color = col;
     }
     public void SetOverlayColor(Color col)
     {
@@ -71,10 +76,6 @@ public class HexTile : MonoBehaviour
     public void RemoveOverlayColor()
     {
         overlayChild.SetActive(false);
-    }
-    public void SetColor(Color col)
-    {
-        mainSprite.color = col;
     }
     public void PermanentHighlight(Color col)
     {

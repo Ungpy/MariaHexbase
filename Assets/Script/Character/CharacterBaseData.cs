@@ -16,16 +16,19 @@ public class BaseCharacter
     public Sprite Sprite => sprite;
     [SerializeField] private ClassType classType = ClassType.none;
     [SerializeField] private AttributeV2 attr = new AttributeV2();
-
     public AttributeV2 Attr => attr;
+    [SerializeField] private int team = 0;
+    public int Team { get => team; set { OnTeamChanged(); } }
+    public event Action OnTeamChanged;
+
     //[SerializeField] private AttributeData attr = new AttributeData(10f, 10f, 10f, 10f, 10f);
 
     //------------------------------------------------------------------------
 
     [SerializeField] private StatData health = new StatData();
     [SerializeField] private StatData mana = new StatData();
-    [SerializeField] private StatData pAtk = new StatData();
-    [SerializeField] private StatData mAtk = new StatData();
+    [SerializeField] private float pAtk = 0f;
+    [SerializeField] private float mAtk = 0f;
     [SerializeField] private StatData stamina = new StatData();
     [SerializeField] private StatData mood = new StatData();
 
@@ -33,6 +36,8 @@ public class BaseCharacter
     public StatData Mana => mana;
     public StatData Stamina => stamina;
     public StatData Mood => mood;
+    public float PAtk => pAtk;
+    public float MAtk => mAtk;
 
     //------------------------------------------
     [SerializeField] private float currentExp;
@@ -68,8 +73,8 @@ public class BaseCharacter
         Debug.Log("RecalStats");
         health.SetMaxValue(attr.STR * race.HP_Multi + (currentLevel * race.HP_Multi * 0.2f));
         mana.SetMaxValue(attr.INT * race.MP_Multi + (currentLevel * race.MP_Multi * 0.2f));
-        pAtk.SetMaxValue( ((attr.STR / 2) + (attr.DEX / 5)) * race.PATK_Multi + (currentLevel * race.PATK_Multi * 0.2f));
-        mAtk.SetMaxValue( ((attr.INT / 2) + (attr.DEX / 5)) * race.MATK_Multi + (currentLevel * race.MATK_Multi * 0.2f));
+        pAtk = ( ((attr.STR / 2) + (attr.DEX / 5)) * race.PATK_Multi + (currentLevel * race.PATK_Multi * 0.2f));
+        mAtk = ( ((attr.INT / 2) + (attr.DEX / 5)) * race.MATK_Multi + (currentLevel * race.MATK_Multi * 0.2f));
 
     }
 
@@ -192,6 +197,8 @@ public class StatData
 
     public float Current => current;
     public float Max => max;
+    public event Action OnCurrentChanged;
+    public event Action OnMaxChanged;
 
     public StatData()
     {
@@ -207,16 +214,19 @@ public class StatData
 
     public void ModifyValue(float amount)
     {
-        max += Mathf.Clamp(current + amount, 0f, max);
+        Debug.Log("ModifyValue a:" + amount + " c:" + current);
+        current = Mathf.Clamp(current + amount, 0f, max);
+        OnCurrentChanged?.Invoke();
     }
 
     public void SetMaxValue(float amount)
     {
         max = Mathf.Max(0f, amount);
-        if(current > max)
+        if (current > max)
         {
             current = max;
         }
+        OnMaxChanged?.Invoke();
     }
 }
 
