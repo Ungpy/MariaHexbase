@@ -75,6 +75,10 @@ public class HexTile : MonoBehaviour
     }
     public void RemoveOverlayColor()
     {
+        //if(overlayChild == null)
+        //{
+        //    Debug.LogError("overlayChild is null? " + hex.q + " " + hex.r);
+        //}
         overlayChild.SetActive(false);
     }
     public void PermanentHighlight(Color col)

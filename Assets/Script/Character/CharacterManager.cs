@@ -1,6 +1,18 @@
 using UnityEngine;
 
-public class Character_Manager : MonoBehaviour
+public class CharacterManager : MonoBehaviour
 {
-    CharacterActor playerCharacter;
+    public static CharacterManager Instance;
+
+    private void Awake()
+    {
+        if(Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(this.gameObject);
+        }
+    }
 }

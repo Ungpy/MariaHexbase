@@ -9,6 +9,14 @@ public class CharacterActor : MonoBehaviour
     [SerializeField] private BaseCharacter character = new BaseCharacter("LOL");
     public BaseCharacter Character => character;
     public Sprite Sprite => character.Sprite;
+    public CharacterTile standingTile;
+    public CharacterTile StandingTile
+    {   get => standingTile;
+        set
+        {
+            standingTile = value;
+        }
+    }
     [SerializeField] TextMeshPro HP;
     [SerializeField] TextMeshPro ATK;
     void Start()
@@ -33,13 +41,13 @@ public class CharacterActor : MonoBehaviour
     }
 
     Coroutine animPlaying;
-    Vector3 tempStartPos = new Vector3();
+    //public Vector3 tilePos = new Vector3();
     public void HitTarget(CharacterActor target)
     {
         if(animPlaying != null)
         {
             StopCoroutine(animPlaying);
-            this.gameObject.transform.position = tempStartPos;
+            this.gameObject.transform.position = standingTile.transform.position;
         }
         animPlaying = StartCoroutine(HitAnimation(target));
     }
@@ -55,13 +63,14 @@ public class CharacterActor : MonoBehaviour
 
         float elapsed = 0f;
         float duration = 0.2f;
-        tempStartPos = this.gameObject.transform.position;
+        //tilePos = this.gameObject.transform.position;
         Vector3 targetPos = target.transform.position;
+        Vector3 startPos = standingTile.transform.position;
 
         while (elapsed <= duration)//ไป
         {
             elapsed += Time.deltaTime;
-            Vector3 newPos = Vector3.Lerp(tempStartPos, targetPos, elapsed / duration);
+            Vector3 newPos = Vector3.Lerp(startPos, targetPos, elapsed / duration);
             this.gameObject.transform.position = newPos;
             yield return null;
         }
@@ -70,7 +79,7 @@ public class CharacterActor : MonoBehaviour
         while (elapsed <= duration)//กลับ
         {
             elapsed += Time.deltaTime;
-            Vector3 newPos = Vector3.Lerp(targetPos, tempStartPos, elapsed / duration);
+            Vector3 newPos = Vector3.Lerp(targetPos, startPos, elapsed / duration);
             this.gameObject.transform.position = newPos;
             yield return null;
         }
