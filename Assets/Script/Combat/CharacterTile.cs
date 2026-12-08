@@ -15,6 +15,7 @@ public class CharacterTile : HexTile
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        moveConstrain = ETileMoveConstrain.UnReachAble;
         characterActor.OnDied += DelCharacter;
     }
 

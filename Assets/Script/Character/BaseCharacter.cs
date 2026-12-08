@@ -27,21 +27,23 @@ public class BaseCharacter
 
     [SerializeField] private StatData health = new StatData();
     [SerializeField] private StatData mana = new StatData();
-    [SerializeField] private float pAtk = 0f;
-    [SerializeField] private float mAtk = 0f;
+    [SerializeField] private int pAtk = 0;
+    [SerializeField] private int mAtk = 0;
     [SerializeField] private StatData stamina = new StatData();
     [SerializeField] private StatData mood = new StatData();
+    [SerializeField] private StatData ap = new StatData(2,2);
 
     public StatData Health => health;
     public StatData Mana => mana;
     public StatData Stamina => stamina;
     public StatData Mood => mood;
-    public float PAtk => pAtk;
-    public float MAtk => mAtk;
+    public int PAtk => pAtk;
+    public int MAtk => mAtk;
+    public StatData AP => ap;
 
     //------------------------------------------
-    [SerializeField] private float currentExp;
-    [SerializeField] private float capExp;
+    [SerializeField] private int currentExp;
+    [SerializeField] private int capExp;
     [SerializeField] private int currentLevel;
 
 
@@ -71,10 +73,10 @@ public class BaseCharacter
     private void RecalculateStatus()
     {
         Debug.Log("RecalStats");
-        health.SetMaxValue(attr.STR * race.HP_Multi + (currentLevel * race.HP_Multi * 0.2f));
-        mana.SetMaxValue(attr.INT * race.MP_Multi + (currentLevel * race.MP_Multi * 0.2f));
-        pAtk = ( ((attr.STR / 2) + (attr.DEX / 5)) * race.PATK_Multi + (currentLevel * race.PATK_Multi * 0.2f));
-        mAtk = ( ((attr.INT / 2) + (attr.DEX / 5)) * race.MATK_Multi + (currentLevel * race.MATK_Multi * 0.2f));
+        health.SetMaxValue(Mathf.RoundToInt(attr.STR * race.HP_Multi + (currentLevel * race.HP_Multi * 0.2f)));
+        mana.SetMaxValue(Mathf.RoundToInt(attr.INT * race.MP_Multi + (currentLevel * race.MP_Multi * 0.2f)));
+        pAtk = Mathf.RoundToInt( ((attr.STR / 2) + (attr.DEX / 5)) * race.PATK_Multi + (currentLevel * race.PATK_Multi * 0.2f));
+        mAtk = Mathf.RoundToInt( ((attr.INT / 2) + (attr.DEX / 5)) * race.MATK_Multi + (currentLevel * race.MATK_Multi * 0.2f));
 
     }
 
@@ -192,41 +194,44 @@ public class AttributeData
 [System.Serializable]
 public class StatData
 {
-    [SerializeField] private float current = 0f;
-    [SerializeField] private float max = 0f;
+    [SerializeField] private int current = 0;
+    [SerializeField] private int max = 0;
 
-    public float Current => current;
-    public float Max => max;
-    public event Action OnCurrentChanged;
-    public event Action OnMaxChanged;
+    public int Current => current;
+    public int Max => max;
+    public event Action OnValueChanged;
+    public event Action<int> OnCurrentChanged;
+    public event Action<int> OnMaxChanged;
 
     public StatData()
     {
 
     }
 
-    public StatData(float current, float max)
+    public StatData(int current, int max)
     {
         this.current = current;
         this.max = max;
     }
 
 
-    public void ModifyValue(float amount)
+    public void ModifyValue(int amount)
     {
-        Debug.Log("ModifyValue a:" + amount + " c:" + current);
-        current = Mathf.Clamp(current + amount, 0f, max);
-        OnCurrentChanged?.Invoke();
+        //Debug.Log("ModifyValue a:" + amount + " c:" + current);
+        current = Mathf.Clamp(current + amount, 0, max);
+        OnCurrentChanged?.Invoke(current);
+        OnValueChanged?.Invoke();
     }
 
-    public void SetMaxValue(float amount)
+    public void SetMaxValue(int amount)
     {
-        max = Mathf.Max(0f, amount);
+        max = Mathf.Max(0, amount);
         if (current > max)
         {
             current = max;
         }
-        OnMaxChanged?.Invoke();
+        OnMaxChanged?.Invoke(max);
+        OnValueChanged?.Invoke();
     }
 }
 

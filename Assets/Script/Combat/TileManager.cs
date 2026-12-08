@@ -14,8 +14,8 @@ public class TileManager : MonoBehaviour
     private float baseHeight;
     private float tilesize => baseWidth/2;
     private float gap = 0.05f;
-    [SerializeField] private List<CharacterActor> characterInBattle;
-    [SerializeField] private CharacterActor selectedCharacter ;
+    
+    //[SerializeField] private CharacterActor selectedCharacter ;
     private CharacterTile selectedCharacterTile;
 
     public CharacterTile SelectedCharacterTile
@@ -108,7 +108,7 @@ public class TileManager : MonoBehaviour
                 List<AxialHex> neighbor = item.GetAllNeighbors();
                 foreach (var item2 in neighbor)
                 {
-                    if (!visited.Contains(item2) && TileDict.TryGetValue(item2, out HexTile targetTile) && targetTile.MoveConstrain != ETileMoveConstrain.UnMoveable)
+                    if (!visited.Contains(item2) && TileDict.TryGetValue(item2, out HexTile targetTile) && targetTile.MoveConstrain != ETileMoveConstrain.UnReachAble)
                     {
                         visited.Add(item2);
                         ringTile[i].Add(item2);
@@ -121,7 +121,12 @@ public class TileManager : MonoBehaviour
     }
     private void AllCharacterToRandomTile()
     {
-        foreach (CharacterActor target in characterInBattle)
+        if(CombatManager.Instance.CharacterInCombat.Count <= 0)
+        {
+            //Debug.Log("Nocar in combat");
+            return;
+        }
+        foreach (CharacterActor target in CombatManager.Instance.CharacterInCombat)
         {
             int qq = 0;
             int rr = 0;
@@ -208,7 +213,7 @@ public class TileManager : MonoBehaviour
         {
             if (currentReachable.Contains(tile))
             {
-                CombatManager.Instance.MoveCharacter(selectedCharacter, tile);
+                CombatManager.Instance.MoveCharacter(SelectedCharacterTile.CharacterActor, tile);
             }
             
         }
@@ -236,7 +241,6 @@ public class TileManager : MonoBehaviour
     }
     private void ClearSelectableTile()
     {
-        selectedCharacter = null;
         selectedCharacterTile.SetColor(Color.red);
 
         selectedCharacterTile = null;
@@ -251,7 +255,6 @@ public class TileManager : MonoBehaviour
     private void SelectCharacterTile(CharacterTile value)
     {
         selectedCharacterTile = value;
-        selectedCharacter = selectedCharacterTile.CharacterActor;
         selectedCharacterTile.SetColor(Color.azure);
         //Debug.Log("CharacterTile Selected");
 

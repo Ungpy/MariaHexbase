@@ -9,6 +9,7 @@ public class CharacterActor : MonoBehaviour
     [SerializeField] private BaseCharacter character = new BaseCharacter("LOL");
     public BaseCharacter Character => character;
     public Sprite Sprite => character.Sprite;
+    public SpriteRenderer spriteRenderer = null;
     public CharacterTile standingTile;
     public CharacterTile StandingTile
     {   get => standingTile;
@@ -19,10 +20,19 @@ public class CharacterActor : MonoBehaviour
     }
     [SerializeField] TextMeshPro HP;
     [SerializeField] TextMeshPro ATK;
+
+    private void Awake()
+    {
+        spriteRenderer = gameObject.GetComponent<SpriteRenderer>();
+    }
     void Start()
     {
-        character.Health.OnCurrentChanged += RefreshText;
+        character.Health.OnCurrentChanged += (_) => RefreshText();
         RefreshText();
+
+        character.AP.OnCurrentChanged += ChangeSpriteTint;
+
+        ChangeSpriteTint(character.AP.Current);
         //if (character != null)
         //{
         //    RefreshText();
@@ -34,6 +44,17 @@ public class CharacterActor : MonoBehaviour
         HP.text = character.Health.Current.ToString();
         ATK.text = character.PAtk.ToString();
     }
+    public void ChangeSpriteTint(int ap)
+    {
+        if (ap > 0)
+        {
+            spriteRenderer.color = Color.white;
+        }
+        else if (ap <= 0)
+        {
+            spriteRenderer.color = Color.gray6;
+        }
+    }
     // Update is called once per frame
     void Update()
     {
@@ -41,7 +62,6 @@ public class CharacterActor : MonoBehaviour
     }
 
     Coroutine animPlaying;
-    //public Vector3 tilePos = new Vector3();
     public void HitTarget(CharacterActor target)
     {
         if(animPlaying != null)

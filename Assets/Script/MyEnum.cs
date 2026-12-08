@@ -12,3 +12,5 @@ public enum ETestto { A1,B08,B1,B2,C1,D1 }
 public enum ClassType { none = 0, attack = 100, defense = 101, support = 102, magic = 103 }
 
 public enum EAttributeV2 { STR = 1, INT = 2, DEX = 3}
+
+public enum ESkillTarget { none = 0, self = 1, ally = 2, enemy = 3, tile = 4}

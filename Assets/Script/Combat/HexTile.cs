@@ -6,7 +6,7 @@ using UnityEngine;
 
 public enum EhexDirection {W,E,NE,NW,SE,SW };
 public enum EhexState {Idle = 0,Highlight = 1 };
-public enum ETileMoveConstrain { Moveable = 0, UnMoveable = 1 };
+public enum ETileMoveConstrain { ReachAble = 0, UnReachAble = 1 };
 
 public class HexTile : MonoBehaviour
 {
@@ -16,7 +16,7 @@ public class HexTile : MonoBehaviour
     private SpriteRenderer overlaySprite;
     private GameObject overlayChild;
     private EhexState state = EhexState.Idle;
-    [SerializeField] private ETileMoveConstrain moveConstrain = ETileMoveConstrain.Moveable;
+    [SerializeField] protected ETileMoveConstrain moveConstrain = ETileMoveConstrain.ReachAble;
     public ETileMoveConstrain MoveConstrain => moveConstrain;
 
 
