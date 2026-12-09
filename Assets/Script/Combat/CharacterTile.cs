@@ -46,17 +46,8 @@ public class CharacterTile : HexTile
         }
     }
 
-
-    //private void OnMouseUp()
-    //{
-    //    Debug.Log("CharacterTile Select...");
-    //    TileManager.Instance.SelectedCharacterTile = this;
-    //    //Instantiate(TileManager.Instance.prefab_characterTile);
-    //}
-
     private void SetCharacterPos()
     {
-        //Instantiate(characterActor.Sprite, gameObject.transform);
         characterActor.transform.position = gameObject.transform.position;
     }
 }

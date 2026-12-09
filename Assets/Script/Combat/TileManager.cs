@@ -2,11 +2,13 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using Random = UnityEngine.Random;
 
 public class TileManager : MonoBehaviour
 {
     public static TileManager Instance;
+    [SerializeField] public GameObject CombatElementContainer;
     [SerializeField] public HexTile prefab_tile;
     [SerializeField] public CharacterTile prefab_characterTile;
     private int mapRadius = 4;
@@ -38,15 +40,11 @@ public class TileManager : MonoBehaviour
 
     [SerializeField] private List<Color> overlayColor;
     public List<Color> OverlayColor => overlayColor;
-    //private List<HexTile> TileList = new List<HexTile>();
     private Dictionary<AxialHex, HexTile> TileDict = new Dictionary<AxialHex, HexTile>();
 
     //private List<HexTile> tempHL = new List<HexTile>();
     private List<HexTile> walkAbleTile = new List<HexTile>();
     private List<HexTile> skillReachableTile = new List<HexTile>();
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-
 
     public event Action OnCancleSelection;
     private void Awake()
@@ -76,6 +74,52 @@ public class TileManager : MonoBehaviour
         GenerateTile(mapRadius);
 
         AllCharacterToRandomTile();
+    }
+
+    bool mouseHold = false;
+    Vector2 lastMousePos = new Vector3();
+    private void Update()
+    {
+        if (Mouse.current == null)
+        {
+            return;
+        }
+        else
+        {
+            float middleMouseY = Mouse.current.scroll.ReadValue().y;
+            float containerScale = CombatElementContainer.transform.localScale.x;
+            if (middleMouseY > 0f)
+            {
+                containerScale += 0.1f;
+
+            }
+            else if (middleMouseY < 0f)
+            {
+                containerScale -= 0.1f;
+            }
+            CombatElementContainer.transform.localScale = new Vector3(containerScale, containerScale, containerScale);
+        }
+
+        if (Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            mouseHold = true;
+            lastMousePos = Mouse.current.position.ReadValue();
+        }
+        if (Mouse.current.leftButton.wasReleasedThisFrame)
+        {
+            mouseHold = false;
+        }
+        if (mouseHold)
+        {
+            Vector2 different = (Mouse.current.position.ReadValue() - lastMousePos) * 0.01f; // * 0.01f เพราะเมาส์อิงตำแหน่งจอ แต่ gameObject ไม่ใช่
+
+            Vector2 pos = CombatElementContainer.transform.position;
+            pos = pos + different;
+            CombatElementContainer.transform.position = pos;
+
+            lastMousePos = Mouse.current.position.ReadValue();
+        }
+
     }
 
     private void GenerateTile(int radius)
@@ -177,7 +221,8 @@ public class TileManager : MonoBehaviour
         int q = tile.hex.q;
         int r = tile.hex.r;
 
-        CharacterTile charTile = Instantiate(TileManager.Instance.prefab_characterTile, tile.transform.position, Quaternion.identity);
+        CharacterTile charTile = Instantiate(TileManager.Instance.prefab_characterTile, tile.transform.position, Quaternion.identity, CombatElementContainer.gameObject.transform);
+        //charTile.transform.parent = CombatElementContainer.gameObject.transform;
         charTile.setup(q, r, character);
 
         ReplaceTile(tile, charTile);
@@ -186,8 +231,10 @@ public class TileManager : MonoBehaviour
     }
     private void CreateHexTile(int q, int r)
     {
-        HexTile tile = Instantiate(prefab_tile, new Vector3(baseWidth * (q + r / 2f), ((3f / 4f) * baseHeight * -r), 0f), Quaternion.identity);
+        HexTile tile = Instantiate(prefab_tile, new Vector3(baseWidth * (q + r / 2f), ((3f / 4f) * baseHeight * -r), 0f), Quaternion.identity, CombatElementContainer.gameObject.transform);
+        //tile.transform.parent = CombatElementContainer.gameObject.transform;
         tile.Setup(q, r);
+
         TileDict.Add(new(q, r), tile);
         tile.OnClicked += HandleTileClick; //----- Event Binding ------ 
     }
@@ -196,7 +243,8 @@ public class TileManager : MonoBehaviour
         int q = charTile.hex.q;
         int r = charTile.hex.r;
 
-        HexTile tile = Instantiate(TileManager.Instance.prefab_tile, charTile.transform.position, Quaternion.identity);
+        HexTile tile = Instantiate(TileManager.Instance.prefab_tile, charTile.transform.position, Quaternion.identity, CombatElementContainer.gameObject.transform);
+        //tile.transform.parent = CombatElementContainer.gameObject.transform;
         tile.Setup(q, r);
 
         ReplaceTile(charTile, tile);
@@ -234,7 +282,11 @@ public class TileManager : MonoBehaviour
     {
         if(tile is CharacterTile charTile) //เอาคลาสลูกขึ้นก่อนค่อยเป็นคลาสแม่นะจ้ะ เช็คว่าเป็นทีมเราหรือเปล่า
         {
-            if(charTile.CharacterActor.Character.Team == 0) //Fix Later (Team Management) สลับตัวเลือก || เลือกตัว
+            if (charTile == SelectedCharacterTile) //ยกเลิกการเลือก
+            {
+                SelectedCharacterTile = null;
+            }
+            else if(charTile.CharacterActor.Character.Team == 0) //Fix Later (Team Management) สลับตัวเลือก || เลือกตัว 
             {
                 SelectedCharacterTile = charTile;
             }
@@ -244,13 +296,18 @@ public class TileManager : MonoBehaviour
                 //AttackEnemy(SelectedCharacterTile.CharacterActor, charTile.CharacterActor); 
             }
             
+
         }
         else if(tile is HexTile)
         {
-            if (walkAbleTile.Contains(tile))
+            if (walkAbleTile.Contains(tile)) //คลืก tile ที่เดินไปได้
             {
                 CombatManager.Instance.MoveCharacter(SelectedCharacterTile.CharacterActor, tile);
             }
+            //else //ยกเลิกการเลือก
+            //{
+            //    SelectedCharacterTile = null;
+            //}
             
         }
     }
@@ -301,11 +358,7 @@ public class TileManager : MonoBehaviour
         selectedCharacterTile.SetColor(Color.darkCyan);
 
         selectedCharacterTile = null;
-        //foreach (var item in tempHL)
-        //{
-        //    if(item != null) item.RemovePermanentHighlight();
-        //}
-        //tempHL.Clear();
+
         walkAbleTile.Clear();
         skillReachableTile.Clear();
         OnCancleSelection?.Invoke();

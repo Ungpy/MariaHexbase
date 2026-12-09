@@ -80,22 +80,10 @@ public class HexTile : MonoBehaviour
     {
         mainSprite.color = col;
     }
-    //public void SetOverlayColor(Color col)
-    //{
-    //    overlayChild.SetActive(true);
-    //    overlaySprite.color = col;
-    //}
-
-    //public void PermanentHighlight(ESkillTarget TargetType)
-    //{
-    //    ShowOverlay(TargetType);
-        
-    //}
-    //public void RemovePermanentHighlight()
-    //{
-    //    RemoveOverlay();
-    //    state = EhexState.Idle;
-    //}
+    public int DistanceTo(HexTile targetHex)
+    {
+        return (Mathf.Abs(hex.q - targetHex.hex.q) + Mathf.Abs(hex.q + hex.r - targetHex.hex.q - targetHex.hex.r) + Mathf.Abs(hex.r - targetHex.hex.r))/2;
+    }
 }
 
 [System.Serializable]
