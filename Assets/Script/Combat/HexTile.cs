@@ -42,57 +42,60 @@ public class HexTile : MonoBehaviour
     }
     private void OnMouseEnter()
     {
-        if(state == EhexState.Idle)
-        {
-            SetOverlayColor(TileManager.Instance.OverlayColor[1]);
-        }
+        //if(state == EhexState.Idle)
+        //{
+        //    SetOverlay();
+        //}
     }
     private void OnMouseExit()
     {
-        if (state == EhexState.Idle)
-        {
-            RemoveOverlayColor();
-        }
+        //if (state == EhexState.Idle)
+        //{
+        //    RemoveOverlayColor();
+        //}
     }
 
     public event Action<HexTile> OnClicked;
     private void OnMouseUp()
     {
-        //Debug.Log("Mouse UPP");
         OnClicked?.Invoke(this);
     }
 
 
 
+    public void ShowOverlay(ESkillTarget TargetType)
+    {
+        state = EhexState.Highlight;
+        overlayChild.SetActive(true);
+        overlaySprite.color = TargetType.GetColor();
+        TileManager.Instance.OnCancleSelection += RemoveOverlay;
+    }
+    public void RemoveOverlay()
+    {
+        state = EhexState.Idle;
+        overlayChild.SetActive(false);
+        TileManager.Instance.OnCancleSelection -= RemoveOverlay;
+    }
     public void SetColor(Color col)
     {
         mainSprite.color = col;
     }
-    public void SetOverlayColor(Color col)
-    {
-        overlayChild.SetActive(true);
-        overlaySprite.color = col;
-    }
-    public void RemoveOverlayColor()
-    {
-        //if(overlayChild == null)
-        //{
-        //    Debug.LogError("overlayChild is null? " + hex.q + " " + hex.r);
-        //}
-        overlayChild.SetActive(false);
-    }
-    public void PermanentHighlight(Color col)
-    {
-        SetOverlayColor(col);
-        state = EhexState.Highlight;
-    }
-    public void RemoveHighlight()
-    {
-        RemoveOverlayColor();
-        state = EhexState.Idle;
-    }
+    //public void SetOverlayColor(Color col)
+    //{
+    //    overlayChild.SetActive(true);
+    //    overlaySprite.color = col;
+    //}
 
-    
+    //public void PermanentHighlight(ESkillTarget TargetType)
+    //{
+    //    ShowOverlay(TargetType);
+        
+    //}
+    //public void RemovePermanentHighlight()
+    //{
+    //    RemoveOverlay();
+    //    state = EhexState.Idle;
+    //}
 }
 
 [System.Serializable]
@@ -101,7 +104,6 @@ public struct AxialHex
     // "q + r + s = 0" so "s = -q-r"
     public int q,r;
     private int s => -q-r;
-
 
     public AxialHex(int q, int r)
     {
@@ -136,8 +138,6 @@ public struct AxialHex
 
     }
 
-
-
     public AxialHex GetNeighbor(EhexDirection dir)
     {
         return this + GetDirection(dir);
@@ -161,7 +161,6 @@ public struct AxialHex
         {
             outNBList.Add(this + item);
         }
-
         return outNBList;
     }
 }

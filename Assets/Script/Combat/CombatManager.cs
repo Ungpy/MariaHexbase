@@ -88,5 +88,13 @@ public class CombatManager : MonoBehaviour
         charActor.Character.Mana.ModifyValue(skill.Mana);
         return true;
     }
+
+    public void EndTurn() //คำนวณ debuff & เติม AP
+    {
+        foreach (var character in characterInCombat)
+        {
+            character.Character.AP.ModifyValue(character.Character.AP.Max);
+        }
+    }
 }
 

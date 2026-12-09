@@ -21,22 +21,30 @@ public class CharacterActor : MonoBehaviour
     [SerializeField] TextMeshPro HP;
     [SerializeField] TextMeshPro ATK;
 
+    private Action unbindAllEvent;
     private void Awake()
     {
         spriteRenderer = gameObject.GetComponent<SpriteRenderer>();
     }
     void Start()
     {
-        character.Health.OnCurrentChanged += (_) => RefreshText();
-        RefreshText();
-
+        character.Health.OnCurrentChanged += LamdaInt;
         character.AP.OnCurrentChanged += ChangeSpriteTint;
 
+        unbindAllEvent += () => character.Health.OnCurrentChanged -= LamdaInt;
+        unbindAllEvent += () => character.AP.OnCurrentChanged -= ChangeSpriteTint;
+
         ChangeSpriteTint(character.AP.Current);
+        RefreshText();
         //if (character != null)
         //{
         //    RefreshText();
         //}
+    }
+
+    private void LamdaInt(int i)//เอามารับพารามิเตอร์ทิ้ง
+    {
+        RefreshText();
     }
 
     public void RefreshText()
@@ -75,6 +83,7 @@ public class CharacterActor : MonoBehaviour
     public void Died()
     {
         OnDied?.Invoke();
+        unbindAllEvent?.Invoke();
         Destroy(this.gameObject);
     }
 

@@ -14,3 +14,4 @@ public enum ClassType { none = 0, attack = 100, defense = 101, support = 102, ma
 public enum EAttributeV2 { STR = 1, INT = 2, DEX = 3}
 
 public enum ESkillTarget { none = 0, self = 1, ally = 2, enemy = 3, tile = 4}
+public enum ETargetSearchType { FullCircle = 0, Ring = 1, Straight = 2}

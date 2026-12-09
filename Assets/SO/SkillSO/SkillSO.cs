@@ -6,8 +6,9 @@ public class SkillSO : ScriptableObject
     [SerializeField] private int health = 0;
     [SerializeField] private int mana = 0;
     [SerializeField] private int ap = 0;
+    [SerializeField] private int range = 0;
     [SerializeField] private ESkillTarget targetType = ESkillTarget.none;
-
+    [SerializeField] private ETargetSearchType searchType = ETargetSearchType.FullCircle;
     public int Health
     {
         get => health;

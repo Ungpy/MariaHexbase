@@ -29,7 +29,7 @@ public class TileManager : MonoBehaviour
             {   ClearSelectableTile();}
 
             if (selectedCharacterTile != value && value != null) //อยากเซ็ทค่าเป็นตัวใหม่
-            {   SelectCharacterTile(value);}
+            {   SetSelectedCharacterTile(value);}
             else //เคลียค่าตลอด
             {   selectedCharacterTile = null;}
             
@@ -41,12 +41,14 @@ public class TileManager : MonoBehaviour
     //private List<HexTile> TileList = new List<HexTile>();
     private Dictionary<AxialHex, HexTile> TileDict = new Dictionary<AxialHex, HexTile>();
 
-    private List<HexTile> tempHL = new List<HexTile>();
-    private List<HexTile> currentReachable = new List<HexTile>();
+    //private List<HexTile> tempHL = new List<HexTile>();
+    private List<HexTile> walkAbleTile = new List<HexTile>();
+    private List<HexTile> skillReachableTile = new List<HexTile>();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    
 
+
+    public event Action OnCancleSelection;
     private void Awake()
     {
         if(TileManager.Instance != null)
@@ -119,6 +121,35 @@ public class TileManager : MonoBehaviour
 
         return visited;
     }
+
+    public HashSet<AxialHex> GetSelectableTarget(AxialHex center, int range) //ไม่เหมือนกับกับอันหลักตรงที่ว่าอันนี้ไม่สนใจสิ่งกีดขวาง
+    {
+        HashSet<AxialHex> visited = new HashSet<AxialHex>();
+        List<List<AxialHex>> ringTile = new List<List<AxialHex>>();
+
+        visited.Add(center);
+        ringTile.Add(new List<AxialHex> { center }); //เริ่มหาจากจุดตั้งต้น
+
+        for (int i = 1; i <= range; i++) //เพิ่มวงค้นหาตามระยะทาง
+        {
+            ringTile.Add(new List<AxialHex>());
+            foreach (var item in ringTile[i - 1]) //หาจุดต่อไปที่สามารถไปได้ จากวงที่มีอยู่แล้วชั้นที่แล้ว
+            {
+                List<AxialHex> neighbor = item.GetAllNeighbors();
+                foreach (var item2 in neighbor)
+                {
+                    if (!visited.Contains(item2) && TileDict.TryGetValue(item2, out HexTile targetTile))
+                    {
+                        visited.Add(item2);
+                        ringTile[i].Add(item2);
+                    }
+                }
+            }
+        }
+
+        return visited;
+    }
+
     private void AllCharacterToRandomTile()
     {
         if(CombatManager.Instance.CharacterInCombat.Count <= 0)
@@ -176,17 +207,22 @@ public class TileManager : MonoBehaviour
     }
     private void ReplaceTile(HexTile tile, HexTile newTile)
     {
-        if (tempHL.Contains(tile))
+        //if (tempHL.Contains(tile))
+        //{
+        //    tempHL.Remove(tile);
+        //    tempHL.Add(newTile);
+        //}
+        if (walkAbleTile.Contains(tile))
         {
-            tempHL.Remove(tile);
-            tempHL.Add(newTile);
+            walkAbleTile.Remove(tile);
+            walkAbleTile.Add(newTile);
         }
-        if (currentReachable.Contains(tile))
+        if (skillReachableTile.Contains(tile))
         {
-            currentReachable.Remove(tile);
-            currentReachable.Add(newTile);
+            skillReachableTile.Remove(tile);
+            skillReachableTile.Add(newTile);
         }
-
+        
         TileDict[new(tile.hex.q, tile.hex.r)] = newTile;
         tile.OnClicked -= HandleTileClick;
         Destroy(tile.gameObject);
@@ -202,7 +238,7 @@ public class TileManager : MonoBehaviour
             {
                 SelectedCharacterTile = charTile;
             }
-            else if(charTile.CharacterActor.Character.Team != 0 && SelectedCharacterTile != null && currentReachable.Contains(tile)) //โจมตี
+            else if(charTile.CharacterActor.Character.Team != 0 && SelectedCharacterTile != null && skillReachableTile.Contains(tile)) //โจมตี
             {
                 CombatManager.Instance.AttackEnemy(SelectedCharacterTile.CharacterActor, charTile.CharacterActor);
                 //AttackEnemy(SelectedCharacterTile.CharacterActor, charTile.CharacterActor); 
@@ -211,7 +247,7 @@ public class TileManager : MonoBehaviour
         }
         else if(tile is HexTile)
         {
-            if (currentReachable.Contains(tile))
+            if (walkAbleTile.Contains(tile))
             {
                 CombatManager.Instance.MoveCharacter(SelectedCharacterTile.CharacterActor, tile);
             }
@@ -222,50 +258,80 @@ public class TileManager : MonoBehaviour
 
     
 
-    private void HighlightTiles(List<HexTile> hextile)
+    private void HighlightTiles(List<HexTile> hextileList, ESkillTarget tileRole)
     {
-        foreach (var item in hextile)
+        foreach (var item in hextileList)
         {
-            //Debug.Log(item.hex.q + " " + item.hex.r);
             if (TileDict.ContainsKey(item.hex))
             {
                 HexTile targetHextile = TileDict[item.hex];
-                targetHextile.PermanentHighlight(overlayColor[3]);
-                tempHL.Add(targetHextile);
+                targetHextile.ShowOverlay(tileRole);
             }
         }
+    }
+    private void HighlightTiles(List<HexTile> hextileList, ESkillTarget tileRole, bool onlyCharacterTile)
+    {
+        if (onlyCharacterTile)
+        {
+            foreach (var item in hextileList)
+            {
+                if (TileDict.ContainsKey(item.hex))
+                {
+                    HexTile targetHextile = TileDict[item.hex];
+                    if(targetHextile is CharacterTile)
+                    {
+                        targetHextile.ShowOverlay(tileRole);
+                    }
+                }
+
+            }
+        }
+        else
+        {
+            HighlightTiles(hextileList, tileRole);
+        }
+        
     }
     private void ClearSelection() //เอาไว้ฟัง OnActionEnd
     {
         SelectedCharacterTile = null;
     }
-    private void ClearSelectableTile()
+    private void ClearSelectableTile() //อันบนจะเรียกผ่านการเปลี่ยนตัวแปร SelectedCharacterTile
     {
-        selectedCharacterTile.SetColor(Color.red);
+        selectedCharacterTile.SetColor(Color.darkCyan);
 
         selectedCharacterTile = null;
-        //Debug.Log("CharacterTile cancle Select");
-        foreach (var item in tempHL)
-        {
-            if(item != null) item.RemoveHighlight();
-        }
-        tempHL.Clear();
-        currentReachable.Clear();
+        //foreach (var item in tempHL)
+        //{
+        //    if(item != null) item.RemovePermanentHighlight();
+        //}
+        //tempHL.Clear();
+        walkAbleTile.Clear();
+        skillReachableTile.Clear();
+        OnCancleSelection?.Invoke();
     }
-    private void SelectCharacterTile(CharacterTile value)
+    private void SetSelectedCharacterTile(CharacterTile value)
     {
         selectedCharacterTile = value;
         selectedCharacterTile.SetColor(Color.azure);
-        //Debug.Log("CharacterTile Selected");
 
-        //List<HexTile> ReachableTile = new List<HexTile>();
         foreach (var item in GetReachable(selectedCharacterTile.hex, 2))
         {
-            //Debug.Log("ReachableTile " + item.q + " " + item.r);
-            currentReachable.Add(TileDict[item]);
+            walkAbleTile.Add(TileDict[item]);
         }
-        HighlightTiles(currentReachable);
+        foreach (var item in GetSelectableTarget(selectedCharacterTile.hex, 2))
+        {
+            skillReachableTile.Add(TileDict[item]);
+        }
 
-        //HLNB(selectedCharacterTile);
+        if (selectedCharacterTile.CharacterActor.Character.AP.Current > 0)
+        {
+            HighlightTiles(walkAbleTile, ESkillTarget.tile);
+            HighlightTiles(skillReachableTile, ESkillTarget.tile);
+        }
+
+        
+
+
     }
 }
