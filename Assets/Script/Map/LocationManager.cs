@@ -26,7 +26,12 @@ public class LocationManager : MonoBehaviour
     }
     void Start()
     {
-        SetupJumper(new List<LocationSO> { AlllocationList.GetLocation("Train"), AlllocationList.GetLocation("Mountain") });
+        List<LocationSO> tempLoc = new List<LocationSO>();
+        foreach (var item in AlllocationList.allLocation)
+        {
+            tempLoc.Add(item);
+        }
+        SetupJumper(tempLoc);
 
         //LocationSO targetLocation = AlllocationList.GetLocation("Train");
         //ChangeBackground(targetLocation.bgImage);
