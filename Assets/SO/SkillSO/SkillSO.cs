@@ -24,6 +24,11 @@ public class SkillSO : ScriptableObject
         get => ap;
         set { ap = value; }
     }
+    public int Range
+    {
+        get => range;
+        set { range = value; }
+    }
     public ESkillTarget TargetType => targetType;
 
     //public SkillSO()

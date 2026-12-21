@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using static UnityEditor.Progress;
 using Random = UnityEngine.Random;
 
 public class TileManager : MonoBehaviour
@@ -10,12 +11,13 @@ public class TileManager : MonoBehaviour
     public static TileManager Instance;
     [SerializeField] public GameObject CombatElementContainer;
     [SerializeField] public HexTile prefab_tile;
+    [SerializeField] private SpriteRenderer TileSpriteBase;
     [SerializeField] public CharacterTile prefab_characterTile;
-    private int mapRadius = 4;
+    [SerializeField] private int mapRadius = 4;
     private float baseWidth;
     private float baseHeight;
-    private float tilesize => baseWidth/2;
-    private float gap = 0.05f;
+    //private float tilesize => baseWidth/2;
+    private float gap = 0.01f;
     
     //[SerializeField] private CharacterActor selectedCharacter ;
     private CharacterTile selectedCharacterTile;
@@ -65,8 +67,11 @@ public class TileManager : MonoBehaviour
 
        //--------------------------------------------------
 
-        baseWidth = prefab_tile.GetComponent<SpriteRenderer>().size.x;
-        baseHeight = prefab_tile.GetComponent<SpriteRenderer>().size.y;
+        //baseWidth = prefab_tile.transform.GetChild(1).GetComponent<SpriteRenderer>().size.x;
+        //baseHeight = prefab_tile.transform.GetChild(1).GetComponent<SpriteRenderer>().size.y;
+        baseWidth = TileSpriteBase.size.x;
+        baseHeight = TileSpriteBase.size.y;
+        
 
         baseWidth += gap;
         baseHeight += gap;
@@ -166,32 +171,73 @@ public class TileManager : MonoBehaviour
         return visited;
     }
 
-    public HashSet<AxialHex> GetSelectableTarget(AxialHex center, int range) //ไม่เหมือนกับกับอันหลักตรงที่ว่าอันนี้ไม่สนใจสิ่งกีดขวาง
+    public HashSet<AxialHex> GetSelectableTarget(AxialHex center, SkillSO skill) //ไม่เหมือนกับกับอันหลักตรงที่ว่าอันนี้ไม่สนใจสิ่งกีดขวาง
     {
+        HashSet<AxialHex> target = new HashSet<AxialHex>();
         HashSet<AxialHex> visited = new HashSet<AxialHex>();
         List<List<AxialHex>> ringTile = new List<List<AxialHex>>();
 
+        if (skill.TargetType == ESkillTarget.none)
+        {
+            return visited;
+        }
+
         visited.Add(center);
+
+        if (skill.TargetType == ESkillTarget.self)
+        {
+            return visited;
+        }
+
         ringTile.Add(new List<AxialHex> { center }); //เริ่มหาจากจุดตั้งต้น
 
-        for (int i = 1; i <= range; i++) //เพิ่มวงค้นหาตามระยะทาง
+        for (int i = 1; i <= skill.Range; i++) //เพิ่มวงค้นหาตามระยะทาง
         {
+            //Debug.Log("loop " + i);
             ringTile.Add(new List<AxialHex>());
-            foreach (var item in ringTile[i - 1]) //หาจุดต่อไปที่สามารถไปได้ จากวงที่มีอยู่แล้วชั้นที่แล้ว
+            foreach (var item in ringTile[i - 1]) //หาจุดต่อไปที่สามารถไปได้ จากวงที่มีอยู่จากรอบชั้นที่แล้ว
             {
                 List<AxialHex> neighbor = item.GetAllNeighbors();
                 foreach (var item2 in neighbor)
                 {
                     if (!visited.Contains(item2) && TileDict.TryGetValue(item2, out HexTile targetTile))
                     {
-                        visited.Add(item2);
-                        ringTile[i].Add(item2);
+                        bool Istarget = false;
+                        switch (skill.TargetType)
+                        {
+                            //case ESkillTarget.none:
+                            //    Istarget = false;
+                            //    break;
+                            case ESkillTarget.ally:
+                                if(targetTile is CharacterTile charTile && charTile.CharacterActor.Character.Team == 0) Istarget = true;
+                                break;
+                            case ESkillTarget.enemy:
+                                if (targetTile is CharacterTile charTile2 && charTile2.CharacterActor.Character.Team != 0)
+                                {
+                                    //Debug.Log("Found Enemy");
+                                    Istarget = true;
+                                }
+                                break;
+                            //case ESkillTarget.self:
+                            //    if (targetTile is CharacterTile charTile && charTile.CharacterActor.Character.Team == 0) Istarget = true;
+                            //    break;
+                            case ESkillTarget.tile:
+                                Istarget = true;
+                                break;
+                        }
+
+                        if (Istarget)
+                        {
+                            target.Add(item2);
+                        }
+                        visited.Add(item2); //Tile สำหรับส่งออกทั้งหมด
+                        ringTile[i].Add(item2); //แยกแต่ละชั้นว่ามี Tile ไหนบ้าง เอาไว้สำหรับการวนรอบถัดไปจะได้ไม่ต้องมาหาซ้ำ
                     }
                 }
             }
         }
 
-        return visited;
+        return target;
     }
 
     private void AllCharacterToRandomTile()
@@ -231,7 +277,7 @@ public class TileManager : MonoBehaviour
     }
     private void CreateHexTile(int q, int r)
     {
-        HexTile tile = Instantiate(prefab_tile, new Vector3(baseWidth * (q + r / 2f), ((3f / 4f) * baseHeight * -r), 0f), Quaternion.identity, CombatElementContainer.gameObject.transform);
+        HexTile tile = Instantiate(prefab_tile, new Vector3(baseWidth * (q + r / 2f), ((3f / 4f) * baseHeight * -r) * prefab_tile.transform.localScale.y , 0f), Quaternion.identity, CombatElementContainer.gameObject.transform);
         //tile.transform.parent = CombatElementContainer.gameObject.transform;
         tile.Setup(q, r);
 
@@ -315,14 +361,14 @@ public class TileManager : MonoBehaviour
 
     
 
-    private void HighlightTiles(List<HexTile> hextileList, ESkillTarget tileRole)
+    private void HighlightTiles(List<HexTile> hextileList, ESkillTarget targetType)
     {
         foreach (var item in hextileList)
         {
             if (TileDict.ContainsKey(item.hex))
             {
                 HexTile targetHextile = TileDict[item.hex];
-                targetHextile.ShowOverlay(tileRole);
+                targetHextile.ShowOverlay(targetType);
             }
         }
     }
@@ -355,7 +401,7 @@ public class TileManager : MonoBehaviour
     }
     private void ClearSelectableTile() //อันบนจะเรียกผ่านการเปลี่ยนตัวแปร SelectedCharacterTile
     {
-        selectedCharacterTile.SetColor(Color.darkCyan);
+        //selectedCharacterTile.SetColor(Color.darkCyan);
 
         selectedCharacterTile = null;
 
@@ -363,16 +409,17 @@ public class TileManager : MonoBehaviour
         skillReachableTile.Clear();
         OnCancleSelection?.Invoke();
     }
-    private void SetSelectedCharacterTile(CharacterTile value)
+    private void SetSelectedCharacterTile(CharacterTile charTile)
     {
-        selectedCharacterTile = value;
-        selectedCharacterTile.SetColor(Color.azure);
+        selectedCharacterTile = charTile;
+        //selectedCharacterTile.SetColor(Color.azure);
 
         foreach (var item in GetReachable(selectedCharacterTile.hex, 2))
         {
             walkAbleTile.Add(TileDict[item]);
         }
-        foreach (var item in GetSelectableTarget(selectedCharacterTile.hex, 2))
+
+        foreach (var item in GetSelectableTarget(selectedCharacterTile.hex, CombatManager.Instance.AttackSK))
         {
             skillReachableTile.Add(TileDict[item]);
         }
@@ -380,7 +427,7 @@ public class TileManager : MonoBehaviour
         if (selectedCharacterTile.CharacterActor.Character.AP.Current > 0)
         {
             HighlightTiles(walkAbleTile, ESkillTarget.tile);
-            HighlightTiles(skillReachableTile, ESkillTarget.tile);
+            HighlightTiles(skillReachableTile, ESkillTarget.enemy);
         }
 
         

@@ -4,12 +4,18 @@ using UnityEngine.UI;
 public class LocationJumper : MonoBehaviour
 {
     LocationSO location;
+    [SerializeField] private Image image;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     public void OnBtnClick()
     {
         LocationManager.Instance.ChangeLocation(location);
+    }
+
+    private void Awake()
+    {
+        if (!image) Debug.LogError("No BG Image Assigned");
     }
 
     public void Setup(LocationSO targetlocation)
@@ -29,7 +35,7 @@ public class LocationJumper : MonoBehaviour
 
     public void ChangeBG(Sprite sprite)
     {
-        GetComponent<Image>().sprite = sprite;
+        image.sprite = sprite;
     }
 
 }

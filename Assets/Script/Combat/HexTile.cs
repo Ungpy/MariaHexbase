@@ -12,9 +12,9 @@ public class HexTile : MonoBehaviour
 {
     [SerializeField] public AxialHex hex = new AxialHex();
     private TileSO tileType;
-    private SpriteRenderer mainSprite;
-    private SpriteRenderer overlaySprite;
-    private GameObject overlayChild;
+    [SerializeField] private SpriteRenderer mainSprite;
+    [SerializeField] private SpriteRenderer overlaySprite;
+    [SerializeField] private GameObject overlayChild;
     private EhexState state = EhexState.Idle;
     [SerializeField] protected ETileMoveConstrain moveConstrain = ETileMoveConstrain.ReachAble;
     public ETileMoveConstrain MoveConstrain => moveConstrain;
@@ -32,9 +32,9 @@ public class HexTile : MonoBehaviour
 
     private void Awake()
     {
-        mainSprite = this.gameObject.GetComponent<SpriteRenderer>();
-        overlayChild = this.gameObject.transform.GetChild(0).gameObject;
-        overlaySprite = overlayChild.GetComponent<SpriteRenderer>();
+        //mainSprite = this.gameObject.GetComponent<SpriteRenderer>();
+        //overlayChild = this.gameObject.transform.GetChild(0).gameObject;
+        //overlaySprite = overlayChild.GetComponent<SpriteRenderer>();
     }
     private void Start()
     {
@@ -42,17 +42,11 @@ public class HexTile : MonoBehaviour
     }
     private void OnMouseEnter()
     {
-        //if(state == EhexState.Idle)
-        //{
-        //    SetOverlay();
-        //}
+
     }
     private void OnMouseExit()
     {
-        //if (state == EhexState.Idle)
-        //{
-        //    RemoveOverlayColor();
-        //}
+
     }
 
     public event Action<HexTile> OnClicked;
@@ -76,10 +70,10 @@ public class HexTile : MonoBehaviour
         overlayChild.SetActive(false);
         TileManager.Instance.OnCancleSelection -= RemoveOverlay;
     }
-    public void SetColor(Color col)
-    {
-        mainSprite.color = col;
-    }
+    //public void SetColor(Color col)
+    //{
+    //    mainSprite.color = col;
+    //}
     public int DistanceTo(HexTile targetHex)
     {
         return (Mathf.Abs(hex.q - targetHex.hex.q) + Mathf.Abs(hex.q + hex.r - targetHex.hex.q - targetHex.hex.r) + Mathf.Abs(hex.r - targetHex.hex.r))/2;

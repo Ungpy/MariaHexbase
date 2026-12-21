@@ -9,8 +9,8 @@ public class CharacterActor : MonoBehaviour
     [SerializeField] private BaseCharacter character = new BaseCharacter("LOL");
     public BaseCharacter Character => character;
     public Sprite Sprite => character.Sprite;
-    public SpriteRenderer spriteRenderer = null;
-    public CharacterTile standingTile;
+    [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private CharacterTile standingTile;
     public CharacterTile StandingTile
     {   get => standingTile;
         set
@@ -24,7 +24,7 @@ public class CharacterActor : MonoBehaviour
     private Action unbindAllEvent;
     private void Awake()
     {
-        spriteRenderer = gameObject.GetComponent<SpriteRenderer>();
+        //spriteRenderer = gameObject.GetComponent<SpriteRenderer>();
     }
     void Start()
     {

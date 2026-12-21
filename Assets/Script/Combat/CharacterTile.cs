@@ -35,7 +35,7 @@ public class CharacterTile : HexTile
         if(charActor != null)
         {
             characterActor = charActor;
-            characterActor.standingTile = this;
+            characterActor.StandingTile = this;
             hex.q = q;
             hex.r = r;
             SetCharacterPos();

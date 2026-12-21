@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -8916577697284087732, guid: 1ef8652999496134ea4e3f72c0cefd31, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4752117317261675535, guid: 1ef8652999496134ea4e3f72c0cefd31, type: 3}
       propertyPath: m_Name
       value: HexCharacterTile
@@ -18,11 +22,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5785684748759196306, guid: 1ef8652999496134ea4e3f72c0cefd31, type: 3}
       propertyPath: m_Color.g
-      value: 0.9098613
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5785684748759196306, guid: 1ef8652999496134ea4e3f72c0cefd31, type: 3}
       propertyPath: m_Color.r
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7990185217163959856, guid: 1ef8652999496134ea4e3f72c0cefd31, type: 3}
       propertyPath: m_LocalPosition.x
@@ -70,9 +74,14 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 4752117317261675535, guid: 1ef8652999496134ea4e3f72c0cefd31, type: 3}
-      insertIndex: 3
+      insertIndex: -1
       addedObject: {fileID: -6008183277239910951}
   m_SourcePrefab: {fileID: 100100000, guid: 1ef8652999496134ea4e3f72c0cefd31, type: 3}
+--- !u!1 &2184592358638675756 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1765006347524292941, guid: 1ef8652999496134ea4e3f72c0cefd31, type: 3}
+  m_PrefabInstance: {fileID: 445773655088965217}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &5178397687742163566 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4752117317261675535, guid: 1ef8652999496134ea4e3f72c0cefd31, type: 3}
@@ -93,5 +102,18 @@ MonoBehaviour:
   hex:
     q: 0
     r: 0
+  mainSprite: {fileID: 8478185087184848485}
+  overlaySprite: {fileID: 5320767861199624579}
+  overlayChild: {fileID: 2184592358638675756}
   moveConstrain: 0
   characterActor: {fileID: 0}
+--- !u!212 &5320767861199624579 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 5762530454616965090, guid: 1ef8652999496134ea4e3f72c0cefd31, type: 3}
+  m_PrefabInstance: {fileID: 445773655088965217}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &8478185087184848485 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 8324662765228974084, guid: 1ef8652999496134ea4e3f72c0cefd31, type: 3}
+  m_PrefabInstance: {fileID: 445773655088965217}
+  m_PrefabAsset: {fileID: 0}

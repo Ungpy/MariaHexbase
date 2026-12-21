@@ -18,6 +18,9 @@ public class CombatManager : MonoBehaviour
     [SerializeField] private SkillSO moveSK;
     [SerializeField] private SkillSO attackSK;
 
+    public SkillSO MoveSK => moveSK;
+    public SkillSO AttackSK => attackSK;
+
     public event Action OnActionEnd;
     private void Awake()
     {
@@ -39,7 +42,7 @@ public class CombatManager : MonoBehaviour
     {
         if (charActor == null || !Useskill(charActor,moveSK)) return false;
 
-        charActor.standingTile.ToHexTile();
+        charActor.StandingTile.ToHexTile();
         targetTile.ToCharacterTile(charActor);
         OnActionEnd?.Invoke();
         return true;
