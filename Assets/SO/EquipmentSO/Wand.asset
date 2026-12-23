@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee67b603653fa844083fc2fc4791e6f3, type: 3}
+  m_Name: Wand
+  m_EditorClassIdentifier: Assembly-CSharp::EquipmentSO
+  itemName: Wand
+  image: {fileID: 8979405933268748967, guid: 2c011e2a2db893f4e813e3c42da4c85c, type: 3}
+  tag: 000000000300000006000000i
+  hp: 0
+  mp: 5
+  pAtk: 0
+  mAtk: 12
+  armour: 0
+  speed: 0

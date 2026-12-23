@@ -1,8 +1,8 @@
 using UnityEngine;
 
-public class InvEquipmentUI : InvItemUI
+public class InvEquipmentUI : ItemInvComp
 {
-    [SerializeField] private EquipmentSO equipment;
+    //[SerializeField] private EquipmentSO equipment;
 
     void Start()
     {

@@ -2,13 +2,16 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class InvItemUI : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+public class ItemInvComp : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
-    Image itemImg;
+    [SerializeField] protected ItemSO itemSO;
+    public ItemSO Item => itemSO;
+
+    Image displayImg;
     RectTransform rectTransform;
     Canvas rootCanvas;
 
-    public Transform newParent;
+    [HideInInspector] public Transform newParent;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -21,9 +24,19 @@ public class InvItemUI : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
     }
     private void Awake()
     {
-        itemImg = GetComponent<Image>();
+        displayImg = GetComponent<Image>();
         rectTransform = GetComponent<RectTransform>();
         rootCanvas = GetComponentInParent<Canvas>();
+
+        if (itemSO)
+        {
+            displayImg.sprite = itemSO.Image;
+        }
+        else
+        {
+            displayImg.sprite = null;
+        }
+        
     }
     public void OnBeginDrag(PointerEventData eventData)
     {
@@ -34,7 +47,7 @@ public class InvItemUI : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
 
         gameObject.transform.position = eventData.position / rootCanvas.scaleFactor;
 
-        itemImg.raycastTarget = false;
+        displayImg.raycastTarget = false;
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -46,6 +59,6 @@ public class InvItemUI : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
     {
         transform.SetParent(newParent);
         rectTransform.anchoredPosition = Vector2.zero;
-        itemImg.raycastTarget = true;
+        displayImg.raycastTarget = true;
     }
 }

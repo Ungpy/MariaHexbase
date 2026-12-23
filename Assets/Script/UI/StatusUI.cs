@@ -4,13 +4,13 @@ using UnityEngine;
 
 public class StatusUI : MonoBehaviour
 {
+    [SerializeField] BaseCharacter characterActor;
+
     [SerializeField] TMP_Text HPText;
     [SerializeField] TMP_Text PDMGText;
     [SerializeField] TMP_Text MDMGText;
     [SerializeField] TMP_Text SpeedText;
     [SerializeField] TMP_Text ArmourText;
-
-    [SerializeField] BaseCharacter characterActor;
     [SerializeField] AttributeData attr;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

@@ -2,18 +2,41 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using static UnityEditor.Progress;
 
 public class ItemSlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IDropHandler
 {
-    private Image slotImg;
+    [SerializeField] private ItemInvComp itemOBJ;
+    [SerializeField] private GameObject slotRef;
+    [SerializeField] private Image slotIMG;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Awake()
     {
-        slotImg = gameObject.GetComponent<Image>();
+        //slotImg = gameObject.GetComponent<Image>();
+        
     }
     void Start()
     {
-        
+
+        Setup();
+    }
+
+    private void Setup()
+    {
+        slotRef = gameObject.transform.GetChild(0).gameObject;
+        slotIMG = slotRef.GetComponent<Image>();
+        itemOBJ = GetItemRef();
+
+        if (!slotIMG) Debug.LogError("slotIMG is null");
+
+        if (itemOBJ != null)
+        {
+            if(itemOBJ.Item == null)
+            {
+                Destroy(itemOBJ);
+            }
+        }
     }
 
     // Update is called once per frame
@@ -24,22 +47,36 @@ public class ItemSlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        slotImg.color = Color.yellow;
+        slotIMG.color = Color.yellow;
     }
     public void OnPointerExit(PointerEventData eventData)
     {
-        slotImg.color = Color.white;
+        slotIMG.color = Color.white;
     }
-    public virtual void OnDrop(PointerEventData eventData)
+    public virtual void OnDrop(PointerEventData eventData) //ทำงานร่วมกับ ItemInvComp น่าจะทำงานก่นอ OnEndDrag
     {
 
-        if(eventData.pointerDrag != null && eventData.pointerDrag.TryGetComponent(out InvItemUI draggedItem))
+        if(eventData.pointerDrag != null && eventData.pointerDrag.TryGetComponent(out ItemInvComp draggedItem))
         {
-            InvItemUI currentItemInSlot = this.gameObject.GetComponentInChildren<InvItemUI>();
-            if (currentItemInSlot == null)
+            //Debug.Log("pass1");
+            if (draggedItem.Item.Tag.Contains(EItemTag.item) && IsEmpty())
             {
-                draggedItem.newParent = gameObject.transform;
+                //Debug.Log("pass2");
+                draggedItem.newParent = slotRef.transform;
             }
         }
+    }
+
+    public bool IsEmpty()
+    {
+        return GetItemRef() == null;
+    }
+
+    private ItemInvComp GetItemRef()
+    {
+        //return slotRef.GetComponentInChildren<ItemInvComp>();
+        var item = slotRef.transform.GetComponentInChildren<ItemInvComp>();
+        Debug.Log($"Slot: {gameObject.name} | Found Item: {(item != null ? item.name : "NULL")}");
+        return item;
     }
 }

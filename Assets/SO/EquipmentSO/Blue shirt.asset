@@ -10,11 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ee67b603653fa844083fc2fc4791e6f3, type: 3}
-  m_Name: Boots
+  m_Name: Blue shirt
   m_EditorClassIdentifier: Assembly-CSharp::EquipmentSO
+  itemName: Blue shirt
+  image: {fileID: -2530768103833504371, guid: feaeae373decfcb4c9c381ddd80c4365, type: 3}
+  tag: 000000000200000006000000i
   hp: 0
   mp: 0
   pAtk: 0
   mAtk: 0
-  armour: 0
-  speed: 2
+  armour: 2
+  speed: 0

@@ -18,7 +18,7 @@ public class EquipmentSlot : ItemSlot
 
     public override void OnDrop(PointerEventData eventData)
     {
-        if(eventData.pointerDrag.TryGetComponent(out InvItemUI draggedItem) && draggedItem is InvEquipmentUI)
+        if(eventData.pointerDrag.TryGetComponent(out ItemInvComp draggedItem) && draggedItem.Item.Tag.Contains(EItemTag.Equipment))
         {
             base.OnDrop(eventData);
         }

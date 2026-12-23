@@ -1,8 +1,9 @@
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "EquipmentSO", menuName = "Scriptable Objects/EquipmentSO")]
-public class EquipmentSO : ScriptableObject
+public class EquipmentSO : ItemSO
 {
+
     [SerializeField] private int hp = 0;
     [SerializeField] private int mp = 0;
     [SerializeField] private int pAtk = 0;

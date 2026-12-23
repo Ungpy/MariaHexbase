@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee67b603653fa844083fc2fc4791e6f3, type: 3}
   m_Name: Sword
   m_EditorClassIdentifier: Assembly-CSharp::EquipmentSO
+  itemName: Sword
+  image: {fileID: -3753825769889500098, guid: 408bd5085758c1341ad6b9a57a220686, type: 3}
+  tag: 000000000300000006000000i
   hp: 0
   mp: 0
   pAtk: 5
