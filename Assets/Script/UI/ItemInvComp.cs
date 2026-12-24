@@ -1,11 +1,20 @@
+using System;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class ItemInvComp : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
-    [SerializeField] protected ItemSO itemSO;
-    public ItemSO Item => itemSO;
+    //[SerializeField] protected ItemSO itemSO;
+    [SerializeField] private ItemInstance item;
+    public ItemInstance Item {get => item; 
+        set 
+        {
+            SetNewItem(value);
+        } 
+    }
+    //public ItemSO Item => itemSO;
 
     Image displayImg;
     RectTransform rectTransform;
@@ -15,7 +24,11 @@ public class ItemInvComp : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        //ถ้าตัวเองไม่มีข้อมู,ก็ทำลายตัวเองทิ้งซะ
+        if(item != null && item.itemSO == null)
+        {
+            DestroySelf();
+        }
     }
     // Update is called once per frame
     void Update()
@@ -28,22 +41,37 @@ public class ItemInvComp : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
         rectTransform = GetComponent<RectTransform>();
         rootCanvas = GetComponentInParent<Canvas>();
 
-        if (itemSO)
+        SetNewItem(item);
+
+
+    }
+    private void SetNewItem(ItemInstance newItem)
+    {
+        item = newItem;
+        if (item != null && item.itemSO != null)
         {
-            displayImg.sprite = itemSO.Image;
+            displayImg.sprite = item.itemSO.Image;
         }
         else
         {
             displayImg.sprite = null;
         }
-        
     }
+
+
+    //------------------Dragging Area ---------------------------------
+    public event Action<ItemInvComp> OnBeginDragEV;
+    public event Action<ItemInvComp> OnDestroy;
     public void OnBeginDrag(PointerEventData eventData)
     {
         newParent = transform.parent; //ถ้าไม่มีที่ลงจะได้กลับมาที่เดิม
 
-        gameObject.transform.SetParent(rootCanvas.transform); //จะได้ไม่โดน Element อื่นบัง
-        gameObject.transform.SetAsLastSibling();
+        //จะได้ไม่โดน Element อื่นบัง
+        OnBeginDragEV?.Invoke(this);
+
+        //GoesOnTop(gameObject);
+        //gameObject.transform.SetParent(rootCanvas.transform); 
+        //gameObject.transform.SetAsLastSibling();
 
         gameObject.transform.position = eventData.position / rootCanvas.scaleFactor;
 
@@ -60,5 +88,11 @@ public class ItemInvComp : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
         transform.SetParent(newParent);
         rectTransform.anchoredPosition = Vector2.zero;
         displayImg.raycastTarget = true;
+    }
+
+    public void DestroySelf()
+    {
+        OnDestroy?.Invoke(this);
+        Destroy(this.gameObject);
     }
 }

@@ -59,7 +59,7 @@ public class ItemSlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         if(eventData.pointerDrag != null && eventData.pointerDrag.TryGetComponent(out ItemInvComp draggedItem))
         {
             //Debug.Log("pass1");
-            if (draggedItem.Item.Tag.Contains(EItemTag.item) && IsEmpty())
+            if (draggedItem.Item.itemSO.Tag.Contains(EItemTag.item) && IsEmpty())
             {
                 //Debug.Log("pass2");
                 draggedItem.newParent = slotRef.transform;
@@ -76,7 +76,7 @@ public class ItemSlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         //return slotRef.GetComponentInChildren<ItemInvComp>();
         var item = slotRef.transform.GetComponentInChildren<ItemInvComp>();
-        Debug.Log($"Slot: {gameObject.name} | Found Item: {(item != null ? item.name : "NULL")}");
+        //Debug.Log($"Slot: {gameObject.name} | Found Item: {(item != null ? item.name : "NULL")}");
         return item;
     }
 }

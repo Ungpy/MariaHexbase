@@ -49,7 +49,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6795a763c21803448ac0e0a235140d47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EquipmentSlot
-  slotImg: {fileID: 8607590879443029691}
+  itemOBJ: {fileID: 0}
+  slotRef: {fileID: 6283028378369822350}
+  slotIMG: {fileID: 8607590879443029691}
+  acceptableTag: 
   character:
     id: 0
     name: 
@@ -204,12 +207,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 1604153226014999982, guid: e7726b5a604a98149a7b7270e3ea0274, type: 3}
   m_PrefabInstance: {fileID: 6828679574557883031}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &6283028378369822350 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 717650010150433817, guid: e7726b5a604a98149a7b7270e3ea0274, type: 3}
+  m_PrefabInstance: {fileID: 6828679574557883031}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &8607590879443029691 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3003929162468881452, guid: e7726b5a604a98149a7b7270e3ea0274, type: 3}
   m_PrefabInstance: {fileID: 6828679574557883031}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 6283028378369822350}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}

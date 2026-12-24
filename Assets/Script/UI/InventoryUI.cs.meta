@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: ddbbf0e03ebe8a944b7114f0fa46d2db
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - ItemSlot_PREFAB: {fileID: 941919430055258422, guid: e7726b5a604a98149a7b7270e3ea0274, type: 3}
+  - ItemInvComp_PREFAB: {fileID: 3678642758606250582, guid: e538f3a2de6d20d4eab66850863cc34c, type: 3}
+  - rootCanvas: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,7 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Unity.AppUI.UI;
+//using Unity.AppUI.UI;
 using UnityEngine;
 using static UnityEngine.GraphicsBuffer;
 
@@ -16,10 +16,13 @@ public class UIManager : MonoBehaviour
     private GameObject MainUI;
     private MainCharacter mainCharacter;
     //private readonly List<EMainUI> activeUI = new List<EMainUI>();
-    [SerializeField] private GameObject canvasContainer;
-    [SerializeField] private List<ST_UIEntry> UIPrefabList;
+    //[SerializeField] private GameObject canvasContainer;
+    [SerializeField] private List<ST_UIEntry> PrparedUIList; //ที่จัดเตรียมไว้
+    [SerializeField] private List<ST_UIEntry> PrefabUIList;
     private readonly Dictionary<EMainUI, BaseUI> Active_UI = new Dictionary<EMainUI, BaseUI>();
     private readonly Dictionary<EMainUI, BaseUI> PREFAB_DICT = new Dictionary<EMainUI, BaseUI>();
+    [SerializeField] private Canvas rootCanvas;
+    public Canvas RootCanvas => rootCanvas;
 
     private bool isitemUI;
 
@@ -29,8 +32,21 @@ public class UIManager : MonoBehaviour
     }
     private void Start()
     {
-        foreach (var item in UIPrefabList)
+        //สร้าง UI ใหม่ถ้าเกิดไม่มีอยู่แล้ว---- ยังไม่ทำ
+        //ใน Active List จะมีบางอันอยู่แล้วไม่ต้องทำไร ส่วนอันที่ยังไม่มีก็สร้างใหม่
+
+        foreach (var preparedUI in PrparedUIList) //เอา UI ที่มีเตรียมอยู่แล้วเข้า Dict
         {
+            Active_UI[preparedUI.type] = preparedUI.prefab;
+        }
+
+        foreach (var item in PrefabUIList) //สร้าง UI ที่ยังไม่ได้เตรียมไว้จาก Prefeb
+        {
+            if (Active_UI.ContainsKey(item.type))
+            {
+                continue;
+            }
+
             PREFAB_DICT[item.type] = item.prefab;
             Active_UI[item.type] = Instantiate(item.prefab);
         }
@@ -86,6 +102,8 @@ public class UIManager : MonoBehaviour
         bool activeState = Active_UI[EtargetUI].gameObject.activeSelf;
         Toggle_UI(EtargetUI, !activeState, 0f); //ทำตรงข้ามกับสถานะ Active ปัจจุบัน
     }
+
+
 }
 
 [System.Serializable]
