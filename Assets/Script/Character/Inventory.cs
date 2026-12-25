@@ -1,29 +1,23 @@
 using NUnit.Framework;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class Inventory : MonoBehaviour
 {
-    [SerializeField] int maxSlot = 20;
-    public int MaxSlot => maxSlot;
+    //[SerializeField] int maxSlot = 20;
+    //public int MaxSlot => maxSlot;
 
+    public int CurrentItemCount => itemList.Count;
     [SerializeField] private List<ItemInstance> itemList = new List<ItemInstance>();
     public List<ItemInstance> ItemList => itemList;
-    //public List<ItemInstance> ItemList => itemList
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 
-    void AddItem(ItemInstance newItem)
+    public event Action<ItemInstance> OnAddedItem;
+    public bool AddItem(ItemInstance newItem)
     {
         itemList.Add(newItem);
+        OnAddedItem?.Invoke(newItem);
+        return true;
     }
 }

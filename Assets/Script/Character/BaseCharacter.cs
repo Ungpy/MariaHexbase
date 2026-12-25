@@ -50,8 +50,8 @@ public class BaseCharacter
 
     private Inventory _inventory;
     public Inventory Inventory => _inventory;
-    private CharacterGear _gears;
-    public CharacterGear Gears => _gears;
+    private InventoryEquipment _gears;
+    public InventoryEquipment Gears => _gears;
 
 
     public BaseCharacter(int id, string name, ClassType classType, AttributeV2 attr)

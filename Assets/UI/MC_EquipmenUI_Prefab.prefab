@@ -642,7 +642,7 @@ GameObject:
   - component: {fileID: 7653637077828316819}
   - component: {fileID: 1781020373845241460}
   - component: {fileID: 1995189420485954119}
-  - component: {fileID: -5962995813586870082}
+  - component: {fileID: 2996484457753643457}
   m_Layer: 5
   m_Name: MC_EquipmenUI_Prefab
   m_TagString: Untagged
@@ -784,7 +784,7 @@ MonoBehaviour:
     mDamage: 0
     speed: 0
     armour: 0
---- !u!114 &-5962995813586870082
+--- !u!114 &2996484457753643457
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -793,9 +793,19 @@ MonoBehaviour:
   m_GameObject: {fileID: 1538210061350899529}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9685e0b0014dcb747b5224d3a88b10e9, type: 3}
+  m_Script: {fileID: 11500000, guid: c5b8fbc34ad8ff544ab28669fc5766e6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BaseUI
+  m_EditorClassIdentifier: Assembly-CSharp::InvEquipmentUI
+  item:
+    itemSO: {fileID: 0}
+    level: 0
+    amount: 0
+  HelmetSL: {fileID: 4547298083793910429}
+  BodySL: {fileID: 5854780346553334581}
+  WeaponSL: {fileID: 4715871028581785888}
+  RelicSL: {fileID: 4267579708639849331}
+  BootsSL: {fileID: 6544763032426418182}
+  invEquipment: {fileID: 0}
 --- !u!1 &1671735438334097953
 GameObject:
   m_ObjectHideFlags: 0
@@ -3076,7 +3086,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3985489397460265153, guid: 8f335417f8fa55c40b0f366f96e54c4c, type: 3}
       propertyPath: m_Name
-      value: Equipment_Slot (1)
+      value: Weapon_Slot
+      objectReference: {fileID: 0}
+    - target: {fileID: 5347609912055724117, guid: 8f335417f8fa55c40b0f366f96e54c4c, type: 3}
+      propertyPath: slotPosition
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 5347609912055724117, guid: 8f335417f8fa55c40b0f366f96e54c4c, type: 3}
+      propertyPath: acceptableTag.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5347609912055724117, guid: 8f335417f8fa55c40b0f366f96e54c4c, type: 3}
+      propertyPath: 'acceptableTag.Array.data[0]'
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3088,6 +3110,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 1604153226014999982, guid: 8f335417f8fa55c40b0f366f96e54c4c, type: 3}
   m_PrefabInstance: {fileID: 811955626658503029}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4715871028581785888 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5347609912055724117, guid: 8f335417f8fa55c40b0f366f96e54c4c, type: 3}
+  m_PrefabInstance: {fileID: 811955626658503029}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6795a763c21803448ac0e0a235140d47, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EquipmentSlot
 --- !u!1001 &1217429494043961427
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3178,7 +3211,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3985489397460265153, guid: 8f335417f8fa55c40b0f366f96e54c4c, type: 3}
       propertyPath: m_Name
-      value: Equipment_Slot (4)
+      value: Boots_Slot
+      objectReference: {fileID: 0}
+    - target: {fileID: 5347609912055724117, guid: 8f335417f8fa55c40b0f366f96e54c4c, type: 3}
+      propertyPath: slotPosition
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 5347609912055724117, guid: 8f335417f8fa55c40b0f366f96e54c4c, type: 3}
+      propertyPath: acceptableTag.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5347609912055724117, guid: 8f335417f8fa55c40b0f366f96e54c4c, type: 3}
+      propertyPath: 'acceptableTag.Array.data[0]'
+      value: 4
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3190,6 +3235,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 1604153226014999982, guid: 8f335417f8fa55c40b0f366f96e54c4c, type: 3}
   m_PrefabInstance: {fileID: 1217429494043961427}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &6544763032426418182 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5347609912055724117, guid: 8f335417f8fa55c40b0f366f96e54c4c, type: 3}
+  m_PrefabInstance: {fileID: 1217429494043961427}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6795a763c21803448ac0e0a235140d47, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EquipmentSlot
 --- !u!1001 &1979012445016916832
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3280,7 +3336,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3985489397460265153, guid: 8f335417f8fa55c40b0f366f96e54c4c, type: 3}
       propertyPath: m_Name
-      value: Equipment_Slot (2)
+      value: BodyArmour_Slot
+      objectReference: {fileID: 0}
+    - target: {fileID: 5347609912055724117, guid: 8f335417f8fa55c40b0f366f96e54c4c, type: 3}
+      propertyPath: slotPosition
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 5347609912055724117, guid: 8f335417f8fa55c40b0f366f96e54c4c, type: 3}
+      propertyPath: acceptableTag.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5347609912055724117, guid: 8f335417f8fa55c40b0f366f96e54c4c, type: 3}
+      propertyPath: 'acceptableTag.Array.data[0]'
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3292,6 +3360,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 1604153226014999982, guid: 8f335417f8fa55c40b0f366f96e54c4c, type: 3}
   m_PrefabInstance: {fileID: 1979012445016916832}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5854780346553334581 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5347609912055724117, guid: 8f335417f8fa55c40b0f366f96e54c4c, type: 3}
+  m_PrefabInstance: {fileID: 1979012445016916832}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6795a763c21803448ac0e0a235140d47, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EquipmentSlot
 --- !u!1001 &8147007069050164006
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3382,13 +3461,36 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3985489397460265153, guid: 8f335417f8fa55c40b0f366f96e54c4c, type: 3}
       propertyPath: m_Name
-      value: Equipment_Slot (3)
+      value: Relic_Slot
+      objectReference: {fileID: 0}
+    - target: {fileID: 5347609912055724117, guid: 8f335417f8fa55c40b0f366f96e54c4c, type: 3}
+      propertyPath: slotPosition
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 5347609912055724117, guid: 8f335417f8fa55c40b0f366f96e54c4c, type: 3}
+      propertyPath: acceptableTag.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5347609912055724117, guid: 8f335417f8fa55c40b0f366f96e54c4c, type: 3}
+      propertyPath: 'acceptableTag.Array.data[0]'
+      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8f335417f8fa55c40b0f366f96e54c4c, type: 3}
+--- !u!114 &4267579708639849331 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5347609912055724117, guid: 8f335417f8fa55c40b0f366f96e54c4c, type: 3}
+  m_PrefabInstance: {fileID: 8147007069050164006}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6795a763c21803448ac0e0a235140d47, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EquipmentSlot
 --- !u!224 &7443574009049847432 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1604153226014999982, guid: 8f335417f8fa55c40b0f366f96e54c4c, type: 3}
@@ -3484,13 +3586,36 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3985489397460265153, guid: 8f335417f8fa55c40b0f366f96e54c4c, type: 3}
       propertyPath: m_Name
-      value: Equipment_Slot
+      value: Helmet_Slot
+      objectReference: {fileID: 0}
+    - target: {fileID: 5347609912055724117, guid: 8f335417f8fa55c40b0f366f96e54c4c, type: 3}
+      propertyPath: slotPosition
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 5347609912055724117, guid: 8f335417f8fa55c40b0f366f96e54c4c, type: 3}
+      propertyPath: acceptableTag.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5347609912055724117, guid: 8f335417f8fa55c40b0f366f96e54c4c, type: 3}
+      propertyPath: 'acceptableTag.Array.data[0]'
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8f335417f8fa55c40b0f366f96e54c4c, type: 3}
+--- !u!114 &4547298083793910429 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5347609912055724117, guid: 8f335417f8fa55c40b0f366f96e54c4c, type: 3}
+  m_PrefabInstance: {fileID: 8443608708711826120}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6795a763c21803448ac0e0a235140d47, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EquipmentSlot
 --- !u!224 &7164841895829571430 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1604153226014999982, guid: 8f335417f8fa55c40b0f366f96e54c4c, type: 3}

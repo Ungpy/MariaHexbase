@@ -28,6 +28,7 @@ public class InventoryUI : BaseUI
     void BindInventory(Inventory targetInv)
     {
         currentInv = targetInv;
+        currentInv.OnAddedItem += (_) => RefreshUI();
         RefreshUI();
     }
 
@@ -37,7 +38,7 @@ public class InventoryUI : BaseUI
         int childnum = SlotContainerGrid.transform.childCount;
         for (int i = 0; i < childnum; i++)
         {
-            Debug.Log("Destroy Child " + i);
+            //Debug.Log("Destroy Child " + i);
             Destroy(SlotContainerGrid.transform.GetChild(i).gameObject);
         }
         slotDict.Clear();
@@ -45,9 +46,11 @@ public class InventoryUI : BaseUI
         //create new whole slot with item
         if (currentInv == null) return;
 
-        for (int i = 0; i < currentInv.MaxSlot; i++)
+        for (int i = 0; i < currentInv.CurrentItemCount; i++)
         {
             ItemSlot newSlot = Instantiate(ItemSlot_PREFAB, SlotContainerGrid.gameObject.transform);
+            //newSlot.name = "slot" + i;
+            BindItemSlot(newSlot);
             slotDict[i] = newSlot;
         }
 
@@ -56,10 +59,14 @@ public class InventoryUI : BaseUI
         int counter = 0;
         foreach (var item in currentInv.ItemList)
         {
-            ItemInvComp invComp = Instantiate(ItemInvComp_PREFAB, slotDict[counter].gameObject.transform);
+            ItemInvComp invComp = Instantiate(ItemInvComp_PREFAB, slotDict[counter].Slot.transform);
+            //Debug.Log(invComp.name);
+            //invComp.name = "GG";
+            //Debug.Log(slotDict[counter].name);
             BindItemInvComp(invComp);
 
             invComp.Item = item;
+            invComp.name = item.itemSO.ItemName;
 
             counter++;
         }
@@ -73,11 +80,32 @@ public class InventoryUI : BaseUI
     private void BindItemInvComp(ItemInvComp invcomp)
     {
         invcomp.OnBeginDragEV += ReactToDragedOBJ;
-        invcomp.OnDestroy += UnbindItemInvComp;
+        invcomp.OnBeingDestroy += UnbindItemInvComp;
     }
-    private void UnbindItemInvComp(ItemInvComp invcomp)
+    private void UnbindItemInvComp(UIComponent Ininvcomp)
     {
-        gameObject.transform.SetParent(rootCanvas.gameObject.transform);
-        gameObject.transform.SetAsLastSibling();
+        if (Ininvcomp is not ItemInvComp invcomp) return;
+
+        invcomp.OnBeginDragEV -= ReactToDragedOBJ;
+        invcomp.OnBeingDestroy -= UnbindItemInvComp;
+    }
+
+
+    private void BindItemSlot(ItemSlot Inslot)
+    {
+        Inslot.OnRecieveDropItem += ValidateDropedItem;
+        Inslot.OnBeingDestroy += UnbindItemSlot;
+    }
+    private void UnbindItemSlot(UIComponent Inslot)
+    {
+        if (Inslot is not ItemSlot slot) return;
+
+        slot.OnBeingDestroy -= UnbindItemSlot;
+    }
+    private void ValidateDropedItem(ItemSlot slot, ItemInvComp inItem)
+    {
+        bool isSuccess = currentInv.AddItem(inItem.Item);
+        slot.ApplyDropResult(isSuccess, inItem);
+
     }
 }

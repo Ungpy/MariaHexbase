@@ -4,15 +4,17 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class ItemInvComp : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+public class ItemInvComp : UIComponent, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
     //[SerializeField] protected ItemSO itemSO;
     [SerializeField] private ItemInstance item;
-    public ItemInstance Item {get => item; 
-        set 
+    public ItemInstance Item
+    {
+        get => item;
+        set
         {
             SetNewItem(value);
-        } 
+        }
     }
     //public ItemSO Item => itemSO;
 
@@ -20,20 +22,26 @@ public class ItemInvComp : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
     RectTransform rectTransform;
     Canvas rootCanvas;
 
-    [HideInInspector] public Transform newParent;
+    [HideInInspector] private Transform newParent;
+    public Transform NewParent { get => newParent; 
+        set
+        {
+            SetNewSlotParent(value);
+        }
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         //ถ้าตัวเองไม่มีข้อมู,ก็ทำลายตัวเองทิ้งซะ
-        if(item != null && item.itemSO == null)
+        if (item != null && item.itemSO == null)
         {
-            DestroySelf();
+            Destroy(this.gameObject);
         }
     }
     // Update is called once per frame
     void Update()
     {
-        
+
     }
     private void Awake()
     {
@@ -61,17 +69,13 @@ public class ItemInvComp : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
 
     //------------------Dragging Area ---------------------------------
     public event Action<ItemInvComp> OnBeginDragEV;
-    public event Action<ItemInvComp> OnDestroy;
+
     public void OnBeginDrag(PointerEventData eventData)
     {
         newParent = transform.parent; //ถ้าไม่มีที่ลงจะได้กลับมาที่เดิม
 
         //จะได้ไม่โดน Element อื่นบัง
         OnBeginDragEV?.Invoke(this);
-
-        //GoesOnTop(gameObject);
-        //gameObject.transform.SetParent(rootCanvas.transform); 
-        //gameObject.transform.SetAsLastSibling();
 
         gameObject.transform.position = eventData.position / rootCanvas.scaleFactor;
 
@@ -83,16 +87,17 @@ public class ItemInvComp : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
         rectTransform.anchoredPosition += eventData.delta / rootCanvas.scaleFactor;
     }
 
-    public void OnEndDrag(PointerEventData eventData) //อันนี้จะทำงานหลักจากโค้ดของช่อง slot (โค้ดนั้นจะเปลี่ยนตัว newParent ให้)
+    public void OnEndDrag(PointerEventData eventData) //อันนี้จะทำงานหลังจากโค้ดของช่อง slot (โค้ดนั้นจะเปลี่ยนตัว newParent ให้)
     {
-        transform.SetParent(newParent);
-        rectTransform.anchoredPosition = Vector2.zero;
+        //ตรงนี้ไม่ต้องมีอะไรมาก แค่ไปตาม newParent ที่ slot ตั้งไว้ให้
+        //SetNewSlotParent(newParent);
+        SetNewSlotParent(newParent);
         displayImg.raycastTarget = true;
     }
-
-    public void DestroySelf()
+    public void SetNewSlotParent(Transform targetParent)
     {
-        OnDestroy?.Invoke(this);
-        Destroy(this.gameObject);
+        newParent = targetParent;
+        transform.SetParent(newParent);
+        rectTransform.anchoredPosition = Vector2.zero;
     }
 }

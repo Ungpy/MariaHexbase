@@ -5,6 +5,7 @@ using UnityEngine;
 //public enum EMenuBtn { None, Inventory, Party, ESC}
 public enum EMainUI { None = 0, MainMenu = 1, Inventory = 2, Equipment = 3, Party = 4, ESC = 5 }
 public enum EItemTag { item = 0, Helmet = 1, BodyArmour = 2, Weapon = 3, Boots = 4, Relic = 5, Equipment = 6, Armour = 7, Magic = 8, Physic = 9 }
+public enum EEquipmentSlot {None = 0, Helmet = 10, BodyArmour = 20, Weapon = 30, Boots = 40, Relic = 50 };
 public enum EDialogueSpriteAnim { None, SlideIn, SlideOut, Shake, Jump }
 
 public enum ETestto { A1,B08,B1,B2,C1,D1 }

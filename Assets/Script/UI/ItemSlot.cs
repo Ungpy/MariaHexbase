@@ -1,30 +1,33 @@
+using System;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using static UnityEditor.Progress;
 
-public class ItemSlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IDropHandler
+public class ItemSlot : UIComponent, IPointerEnterHandler, IPointerExitHandler, IDropHandler
 {
     [SerializeField] private ItemInvComp itemOBJ;
     [SerializeField] private GameObject slotRef;
-    [SerializeField] private Image slotIMG;
+    public GameObject Slot => slotRef;
+    private Image slotIMG;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Awake()
     {
         //slotImg = gameObject.GetComponent<Image>();
-        
+        Setup();
     }
     void Start()
     {
 
-        Setup();
+        
     }
 
     private void Setup()
     {
-        slotRef = gameObject.transform.GetChild(0).gameObject;
+        //slotRef = gameObject.transform.GetChild(0).gameObject;
+        //Debug.Log(slotRef.name);
         slotIMG = slotRef.GetComponent<Image>();
         itemOBJ = GetItemRef();
 
@@ -53,18 +56,37 @@ public class ItemSlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         slotIMG.color = Color.white;
     }
+
+    public event Action<ItemSlot , ItemInvComp> OnRecieveDropItem;
     public virtual void OnDrop(PointerEventData eventData) //ทำงานร่วมกับ ItemInvComp น่าจะทำงานก่นอ OnEndDrag
     {
-
-        if(eventData.pointerDrag != null && eventData.pointerDrag.TryGetComponent(out ItemInvComp draggedItem))
+        if(eventData.pointerDrag != null && eventData.pointerDrag.TryGetComponent(out ItemInvComp draggedItem)) //ถ้า pointer ลากตัว ItemInvComp มาจริงๆ
         {
-            //Debug.Log("pass1");
-            if (draggedItem.Item.itemSO.Tag.Contains(EItemTag.item) && IsEmpty())
+            if(ValidateItem(draggedItem))
             {
-                //Debug.Log("pass2");
-                draggedItem.newParent = slotRef.transform;
+                OnRecieveDropItem?.Invoke(this ,draggedItem);
             }
         }
+    }
+
+    protected virtual bool ValidateItem(ItemInvComp draggedItem)
+    {
+        //Debug.Log("Bawseclass validate" + draggedItem.Item.itemSO.Tag.Contains(EItemTag.item) + "  " + IsEmpty());
+        return draggedItem.Item.itemSO.Tag.Contains(EItemTag.item) && IsEmpty();
+    }
+
+    public void ApplyDropResult(bool isValid, ItemInvComp draggedItem)
+    {
+        if (!isValid)
+        {
+            draggedItem.NewParent = draggedItem.NewParent;
+        }
+        else
+        {
+            draggedItem.NewParent = slotRef.transform;
+        }
+
+
     }
 
     public bool IsEmpty()
@@ -74,9 +96,9 @@ public class ItemSlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
     private ItemInvComp GetItemRef()
     {
-        //return slotRef.GetComponentInChildren<ItemInvComp>();
         var item = slotRef.transform.GetComponentInChildren<ItemInvComp>();
         //Debug.Log($"Slot: {gameObject.name} | Found Item: {(item != null ? item.name : "NULL")}");
+
         return item;
     }
 }

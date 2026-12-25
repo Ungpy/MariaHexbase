@@ -150,7 +150,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
   itemOBJ: {fileID: 5629545369469459808}
   slotRef: {fileID: 717650010150433817}
-  slotIMG: {fileID: 3003929162468881452}
 --- !u!1001 &9019869711468724022
 PrefabInstance:
   m_ObjectHideFlags: 0
