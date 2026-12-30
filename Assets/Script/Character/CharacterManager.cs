@@ -4,7 +4,7 @@ using UnityEngine;
 public class CharacterManager : MonoBehaviour
 {
     public static CharacterManager Instance;
-    [SerializeField] private List<CharacterActor> allCharacter;
+    [SerializeField] private List<CharacterCombat> allCharacter;
 
     private void Awake()
     {

@@ -4,14 +4,14 @@ using UnityEngine;
 
 public class StatusUI : MonoBehaviour
 {
-    [SerializeField] BaseCharacter characterActor;
+    [SerializeField] BaseCharacter CharacterCombat;
 
     [SerializeField] TMP_Text HPText;
     [SerializeField] TMP_Text PDMGText;
     [SerializeField] TMP_Text MDMGText;
     [SerializeField] TMP_Text SpeedText;
     [SerializeField] TMP_Text ArmourText;
-    [SerializeField] AttributeData attr;
+    [SerializeField] AttributeV2 attr;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -35,7 +35,7 @@ public class StatusUI : MonoBehaviour
 
     public void MyInitialize(BaseCharacter refCharActor)
     {
-        //this.characterActor = refCharActor;
-        //this.attr = characterActor.GetAttribute();
+        //this.CharacterCombat = refCharActor;
+        //this.attr = CharacterCombat.GetAttribute();
     }
 }

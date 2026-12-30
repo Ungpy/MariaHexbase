@@ -24,9 +24,9 @@ public class MainCharacterUI : MonoBehaviour
     {
         //ฟังว่าถ้ามี OnStatsChange มาก็ให้ทำ RefreshText
         mainCharacter.OnStatChange += RefreshText;
-        mainCharacter.character.Attr.OnSTRModify += (_) => RefreshText();
-        mainCharacter.character.Attr.OnINTModify += (_) => RefreshText();
-        mainCharacter.character.Attr.OnDEXModify += (_) => RefreshText();
+        mainCharacter.character.Stats.Attr.OnSTRModify += (_) => RefreshText();
+        mainCharacter.character.Stats.Attr.OnINTModify += (_) => RefreshText();
+        mainCharacter.character.Stats.Attr.OnDEXModify += (_) => RefreshText();
     }
 
     // Update is called once per frame
@@ -43,14 +43,14 @@ public class MainCharacterUI : MonoBehaviour
     private void RefreshText(BaseCharacter charData)
     {
         NameTxt.text = charData.Name;
-        HPTxt.text = "Health  " + charData.Health.Current.ToString() + "/" + charData.Health.Max.ToString();
-        MPTxt.text = "Mana   " + charData.Mana.Current.ToString() + "/" + charData.Mana.Max.ToString();
-        StaminaTxt.text = "Stamina " + charData.Stamina.Current.ToString() + "/" + charData.Stamina.Max.ToString();
-        MoodTxt.text = "Mood   " + charData.Mood.Current.ToString() + "/" + charData.Mood.Max.ToString();
+        HPTxt.text = "Health  " + charData.Stats.Health.Current.ToString() + "/" + charData.Stats.Health.Max.ToString();
+        MPTxt.text = "Mana   " + charData.Stats.Mana.Current.ToString() + "/" + charData.Stats.Mana.Max.ToString();
+        StaminaTxt.text = "Stamina " + charData.Stats.Stamina.Current.ToString() + "/" + charData.Stats.Stamina.Max.ToString();
+        MoodTxt.text = "Mood   " + charData.Stats.Mood.Current.ToString() + "/" + charData.Stats.Mood.Max.ToString();
 
-        STRTxt.text = "STR: " + charData.Attr.STR;
-        INTTxt.text = "INT: " + charData.Attr.INT;
-        DEXTxt.text = "DEX: " + charData.Attr.DEX;
+        STRTxt.text = "STR: " + charData.Stats.Attr.STR;
+        INTTxt.text = "INT: " + charData.Stats.Attr.INT;
+        DEXTxt.text = "DEX: " + charData.Stats.Attr.DEX;
         //LevelTxt.text = "Level " + charData.leve
         //ExpTxt.text = "Exp " + charData.Health.Current.ToString();
     }
@@ -61,7 +61,7 @@ public class MainCharacterUI : MonoBehaviour
 
     public void MyInitialize(BaseCharacter refCharActor)
     {
-        //this.characterActor = refCharActor;
-        //this.attr = characterActor.GetAttribute();
+        //this.CharacterCombat = refCharActor;
+        //this.attr = CharacterCombat.GetAttribute();
     }
 }

@@ -2,12 +2,12 @@ using UnityEngine;
 
 public class CharacterTile : HexTile
 {
-    [SerializeField] private CharacterActor characterActor ;
-    public CharacterActor CharacterActor { 
-        get => characterActor; 
+    [SerializeField] private CharacterCombat characterCombat;
+    public CharacterCombat CharacterCombat { 
+        get => characterCombat; 
         set {
-            characterActor = value;
-            characterActor.transform.position = gameObject.transform.position; 
+            characterCombat = value;
+            characterCombat.transform.position = gameObject.transform.position; 
         } 
     }
     //private Vector2 pivot;
@@ -16,7 +16,7 @@ public class CharacterTile : HexTile
     void Start()
     {
         moveConstrain = ETileMoveConstrain.UnReachAble;
-        characterActor.OnDied += DelCharacter;
+        characterCombat.OnDied += DelCharacter;
     }
 
     // Update is called once per frame
@@ -26,16 +26,16 @@ public class CharacterTile : HexTile
     }
     private void DelCharacter()
     {
-        characterActor.OnDied -= DelCharacter;
+        characterCombat.OnDied -= DelCharacter;
         TileManager.Instance.ToHexTile(this);
     }
 
-    public void setup(int q, int r, CharacterActor charActor)
+    public void setup(int q, int r, CharacterCombat charActor)
     {
         if(charActor != null)
         {
-            characterActor = charActor;
-            characterActor.StandingTile = this;
+            CharacterCombat = charActor;
+            CharacterCombat.StandingTile = this;
             hex.q = q;
             hex.r = r;
             SetCharacterPos();
@@ -48,6 +48,6 @@ public class CharacterTile : HexTile
 
     private void SetCharacterPos()
     {
-        characterActor.transform.position = gameObject.transform.position;
+        CharacterCombat.transform.position = gameObject.transform.position;
     }
 }

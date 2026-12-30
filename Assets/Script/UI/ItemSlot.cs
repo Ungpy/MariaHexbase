@@ -5,9 +5,10 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using static UnityEditor.Progress;
 
-public class ItemSlot : UIComponent, IPointerEnterHandler, IPointerExitHandler, IDropHandler
+public class ItemSlot : InvDropArea, IPointerEnterHandler, IPointerExitHandler, IDropHandler
 {
-    [SerializeField] private ItemInvComp itemOBJ;
+    [SerializeField] public ItemInvComp ItemOBJ;
+    //public ItemInvComp ItemOBJ => itemOBJ;
     [SerializeField] private GameObject slotRef;
     public GameObject Slot => slotRef;
     private Image slotIMG;
@@ -21,7 +22,6 @@ public class ItemSlot : UIComponent, IPointerEnterHandler, IPointerExitHandler, 
     void Start()
     {
 
-        
     }
 
     private void Setup()
@@ -29,15 +29,15 @@ public class ItemSlot : UIComponent, IPointerEnterHandler, IPointerExitHandler, 
         //slotRef = gameObject.transform.GetChild(0).gameObject;
         //Debug.Log(slotRef.name);
         slotIMG = slotRef.GetComponent<Image>();
-        itemOBJ = GetItemRef();
+        ItemOBJ = GetItemRef();
 
         if (!slotIMG) Debug.LogError("slotIMG is null");
 
-        if (itemOBJ != null)
+        if (ItemOBJ != null)
         {
-            if(itemOBJ.Item == null)
+            if(ItemOBJ.Item == null)
             {
-                Destroy(itemOBJ);
+                Destroy(ItemOBJ);
             }
         }
     }
@@ -57,37 +57,45 @@ public class ItemSlot : UIComponent, IPointerEnterHandler, IPointerExitHandler, 
         slotIMG.color = Color.white;
     }
 
-    public event Action<ItemSlot , ItemInvComp> OnRecieveDropItem;
-    public virtual void OnDrop(PointerEventData eventData) //ทำงานร่วมกับ ItemInvComp น่าจะทำงานก่นอ OnEndDrag
+    /// <summary> ไอเทมที่ถูกลากมา, Invต้นทาง, ช่องปลายทางที่รับของ </summary>
+    public virtual event Action<ItemInstance, IInventoryBase ,ItemSlot> OnRecieveDropItem;
+    public void OnDrop(PointerEventData eventData) //ทำงานร่วมกับ ItemInvComp น่าจะทำงานก่นอ OnEndDrag
     {
-        if(eventData.pointerDrag != null && eventData.pointerDrag.TryGetComponent(out ItemInvComp draggedItem)) //ถ้า pointer ลากตัว ItemInvComp มาจริงๆ
+        base.OnDrop(eventData);
+
+            
+    }
+
+    protected override void HandleDropedInput(PointerEventData eventData)
+    {
+        base.HandleDropedInput(eventData);
+
+        ItemInvComp draggedItem = eventData.pointerDrag.GetComponent<ItemInvComp>();
+        if (draggedItem == null) return;
+
+        if (ValidateItem(draggedItem))
         {
-            if(ValidateItem(draggedItem))
-            {
-                OnRecieveDropItem?.Invoke(this ,draggedItem);
-            }
+            OnRecieveDropItem?.Invoke(draggedItem.Item, draggedItem.CurrentInv, this);
         }
     }
 
     protected virtual bool ValidateItem(ItemInvComp draggedItem)
     {
         //Debug.Log("Bawseclass validate" + draggedItem.Item.itemSO.Tag.Contains(EItemTag.item) + "  " + IsEmpty());
-        return draggedItem.Item.itemSO.Tag.Contains(EItemTag.item) && IsEmpty();
+        return IsEmpty() && draggedItem.Item.itemSO.Tag.Contains(EItemTag.item);
     }
 
-    public void ApplyDropResult(bool isValid, ItemInvComp draggedItem)
-    {
-        if (!isValid)
-        {
-            draggedItem.NewParent = draggedItem.NewParent;
-        }
-        else
-        {
-            draggedItem.NewParent = slotRef.transform;
-        }
-
-
-    }
+    //public void ApplyDropResult(bool isValid, ItemInvComp draggedItem)
+    //{
+    //    if (!isValid)
+    //    {
+    //        draggedItem.NewParent = draggedItem.NewParent;
+    //    }
+    //    else
+    //    {
+    //        draggedItem.NewParent = slotRef.transform;
+    //    }
+    //}
 
     public bool IsEmpty()
     {
@@ -100,5 +108,16 @@ public class ItemSlot : UIComponent, IPointerEnterHandler, IPointerExitHandler, 
         //Debug.Log($"Slot: {gameObject.name} | Found Item: {(item != null ? item.name : "NULL")}");
 
         return item;
+    }
+
+    public void ClearSlot()
+    {
+        //Debug.Log("item obj" + ItemOBJ);
+        if(ItemOBJ != null)
+        {
+            Destroy(ItemOBJ);
+            //Debug.Log("destroy ItemOBJ");
+            ItemOBJ = null;
+        }
     }
 }

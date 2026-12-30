@@ -26,15 +26,15 @@ public class MainCharacter : MonoBehaviour, IPointerEnterHandler
 
     public void AddSTR()
     {
-        charData.Attr.Modify(EAttributeV2.STR, 1);
+        charData.Stats.Attr.Modify(EAttributeV2.STR, 1);
     }
     public void AddINT()
     {
-        charData.Attr.Modify(EAttributeV2.INT, 1);
+        charData.Stats.Attr.Modify(EAttributeV2.INT, 1);
     }
     public void AddDEX()
     {
-        charData.Attr.Modify(EAttributeV2.DEX, 1);
+        charData.Stats.Attr.Modify(EAttributeV2.DEX, 1);
     }
 
     //private void OnMouseEnter()

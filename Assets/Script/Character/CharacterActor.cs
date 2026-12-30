@@ -2,12 +2,15 @@ using System;
 using System.Collections;
 using TMPro;
 using Unity.VisualScripting;
+using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEngine;
 
-public class CharacterActor : MonoBehaviour
+public class CharacterCombat : MonoBehaviour
 {
     [SerializeField] private BaseCharacter character = new BaseCharacter("LOL");
     public BaseCharacter Character => character;
+    public CharacterStats Stats => character.Stats;
+
     public Sprite Sprite => character.Sprite;
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private CharacterTile standingTile;
@@ -28,13 +31,13 @@ public class CharacterActor : MonoBehaviour
     }
     void Start()
     {
-        character.Health.OnCurrentChanged += LamdaInt;
-        character.AP.OnCurrentChanged += ChangeSpriteTint;
+        Stats.Health.OnCurrentChanged += LamdaInt;
+        Stats.AP.OnCurrentChanged += ChangeSpriteTint;
 
-        unbindAllEvent += () => character.Health.OnCurrentChanged -= LamdaInt;
-        unbindAllEvent += () => character.AP.OnCurrentChanged -= ChangeSpriteTint;
+        unbindAllEvent += () => Stats.Health.OnCurrentChanged -= LamdaInt;
+        unbindAllEvent += () => Stats.AP.OnCurrentChanged -= ChangeSpriteTint;
 
-        ChangeSpriteTint(character.AP.Current);
+        ChangeSpriteTint(character.Stats.AP.Current);
         RefreshText();
         //if (character != null)
         //{
@@ -49,8 +52,8 @@ public class CharacterActor : MonoBehaviour
 
     public void RefreshText()
     {
-        HP.text = character.Health.Current.ToString();
-        ATK.text = character.PAtk.ToString();
+        HP.text = Stats.Health.Current.ToString();
+        ATK.text = Stats.PAtk.ToString();
     }
     public void ChangeSpriteTint(int ap)
     {
@@ -70,7 +73,7 @@ public class CharacterActor : MonoBehaviour
     }
 
     Coroutine animPlaying;
-    public void HitTarget(CharacterActor target)
+    public void HitTarget(CharacterCombat target)
     {
         if(animPlaying != null)
         {
@@ -87,7 +90,7 @@ public class CharacterActor : MonoBehaviour
         Destroy(this.gameObject);
     }
 
-    public IEnumerator HitAnimation(CharacterActor target)
+    public IEnumerator HitAnimation(CharacterCombat target)
     {
 
         float elapsed = 0f;

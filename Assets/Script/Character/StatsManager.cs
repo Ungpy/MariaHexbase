@@ -3,7 +3,7 @@ using UnityEngine;
 public class StatsManager : MonoBehaviour
 {
     public static StatsManager Instance;
-    AttributeData attr;
+    AttributeV2 attr;
     void Start()
     {
         

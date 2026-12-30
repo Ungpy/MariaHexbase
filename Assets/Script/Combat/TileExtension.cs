@@ -33,7 +33,7 @@ public static class TileExtension
 
     }
 
-    public static CharacterTile ToCharacterTile(this HexTile tile, CharacterActor character)
+    public static CharacterTile ToCharacterTile(this HexTile tile, CharacterCombat character)
     {
         if (tile != null)
         {

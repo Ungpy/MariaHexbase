@@ -746,30 +746,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cee5eac15aab384790432a01901f144, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatusUI
-  characterActor:
+  CharacterCombat:
     id: 0
     name: 
     race: {fileID: 0}
     sprite: {fileID: 0}
     classType: 0
     team: 0
-    health:
-      current: 0
-      max: 0
-    mana:
-      current: 0
-      max: 0
-    pAtk: 0
-    mAtk: 0
-    stamina:
-      current: 0
-      max: 0
-    mood:
-      current: 0
-      max: 0
-    ap:
-      current: 0
-      max: 0
+    stats:
+      health:
+        current: 0
+        max: 0
+      mana:
+        current: 0
+        max: 0
+      pAtk: 0
+      mAtk: 0
+      stamina:
+        current: 0
+        max: 0
+      mood:
+        current: 0
+        max: 0
+      ap:
+        current: 2
+        max: 2
     currentExp: 0
     capExp: 0
     currentLevel: 0
@@ -778,12 +779,6 @@ MonoBehaviour:
   MDMGText: {fileID: 0}
   SpeedText: {fileID: 0}
   ArmourText: {fileID: 0}
-  attr:
-    health: 0
-    pDamage: 0
-    mDamage: 0
-    speed: 0
-    armour: 0
 --- !u!114 &2996484457753643457
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -796,10 +791,38 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c5b8fbc34ad8ff544ab28669fc5766e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InvEquipmentUI
-  item:
-    itemSO: {fileID: 0}
-    level: 0
-    amount: 0
+  SlotContainerGrid: {fileID: 0}
+  ItemSlot_PREFAB: {fileID: 941919430055258422, guid: e7726b5a604a98149a7b7270e3ea0274, type: 3}
+  ItemInvComp_PREFAB: {fileID: 3678642758606250582, guid: e538f3a2de6d20d4eab66850863cc34c, type: 3}
+  inventory: {fileID: 0}
+  character:
+    id: 0
+    name: 
+    race: {fileID: 0}
+    sprite: {fileID: 0}
+    classType: 0
+    team: 0
+    stats:
+      health:
+        current: 0
+        max: 0
+      mana:
+        current: 0
+        max: 0
+      pAtk: 0
+      mAtk: 0
+      stamina:
+        current: 0
+        max: 0
+      mood:
+        current: 0
+        max: 0
+      ap:
+        current: 2
+        max: 2
+    currentExp: 0
+    capExp: 0
+    currentLevel: 0
   HelmetSL: {fileID: 4547298083793910429}
   BodySL: {fileID: 5854780346553334581}
   WeaponSL: {fileID: 4715871028581785888}

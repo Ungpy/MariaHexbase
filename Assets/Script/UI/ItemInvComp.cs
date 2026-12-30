@@ -22,6 +22,8 @@ public class ItemInvComp : UIComponent, IBeginDragHandler, IDragHandler, IEndDra
     RectTransform rectTransform;
     Canvas rootCanvas;
 
+    [SerializeField] private IInventoryBase currentInv;
+    public IInventoryBase CurrentInv { get => currentInv; set { currentInv = value; } }
     [HideInInspector] private Transform newParent;
     public Transform NewParent { get => newParent; 
         set
@@ -29,6 +31,7 @@ public class ItemInvComp : UIComponent, IBeginDragHandler, IDragHandler, IEndDra
             SetNewSlotParent(value);
         }
     }
+    private bool IsfindNewParent = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -80,6 +83,8 @@ public class ItemInvComp : UIComponent, IBeginDragHandler, IDragHandler, IEndDra
         gameObject.transform.position = eventData.position / rootCanvas.scaleFactor;
 
         displayImg.raycastTarget = false;
+
+        IsfindNewParent = false;
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -89,15 +94,39 @@ public class ItemInvComp : UIComponent, IBeginDragHandler, IDragHandler, IEndDra
 
     public void OnEndDrag(PointerEventData eventData) //อันนี้จะทำงานหลังจากโค้ดของช่อง slot (โค้ดนั้นจะเปลี่ยนตัว newParent ให้)
     {
-        //ตรงนี้ไม่ต้องมีอะไรมาก แค่ไปตาม newParent ที่ slot ตั้งไว้ให้
+        //ถ้ามี parent ใหม่ก็ไปตรงนั้น ไม่เจอก็ลบทิ้ง
         //SetNewSlotParent(newParent);
-        SetNewSlotParent(newParent);
+        if (IsfindNewParent)
+        {
+            //Destroy(this.gameObject);
+        }
+        else
+        {
+            SetNewSlotParent(newParent);
+        }
+
         displayImg.raycastTarget = true;
+
+
     }
     public void SetNewSlotParent(Transform targetParent)
     {
         newParent = targetParent;
         transform.SetParent(newParent);
         rectTransform.anchoredPosition = Vector2.zero;
+
+        IsfindNewParent = true;
     }
+
+    public void DenialDrop()
+    {
+        Debug.Log("Denial Drop");
+        SetNewSlotParent(newParent);
+    }
+    public void AcceptDrop()
+    {
+        Debug.Log("Accept Drop");
+        IsfindNewParent = true;
+        Destroy(this.gameObject);
+    } 
 }

@@ -3,13 +3,14 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class InventoryEquipment: MonoBehaviour
+public class InventoryEquipment: MonoBehaviour, IInventoryBase
 {
     private List<EEquipmentSlot> Valid_SLOT = new List<EEquipmentSlot> { EEquipmentSlot.Helmet, EEquipmentSlot.BodyArmour, EEquipmentSlot.Weapon, EEquipmentSlot.Boots, EEquipmentSlot.Relic };
 
-    private Dictionary<EEquipmentSlot, ItemInstance> EquipmentDict = new Dictionary<EEquipmentSlot, ItemInstance>();
-
-
+    private Dictionary<EEquipmentSlot, ItemInstance> _equipmentDict = new Dictionary<EEquipmentSlot, ItemInstance>();
+    public Dictionary<EEquipmentSlot, ItemInstance> EquipmentDict => _equipmentDict;
+    //BaseCharacter character = new BaseCharacter("InvEquipCharname");
+    //public BaseCharacter Character => character;
 
     public event Action<EEquipmentSlot, ItemInstance> OnEquipmentChange;
     public bool SetEquipment(EEquipmentSlot SlotTag,ItemInstance item)
@@ -24,11 +25,28 @@ public class InventoryEquipment: MonoBehaviour
             
         }
 
-        EquipmentDict[SlotTag] = item;
+        _equipmentDict[SlotTag] = item;
         isSuccess = true;
 
         OnEquipmentChange?.Invoke(SlotTag, item);
 
         return isSuccess;
+    }
+
+    public bool RemoveItem(ItemInstance item)
+    {
+        //Debug.Log("InventoryEq RemoveItem");
+        foreach (var equip in _equipmentDict)
+        {
+            if(equip.Value == item)
+            {
+                //Debug.Log("InventoryEq RemoveItem Step2");
+                EEquipmentSlot slot = equip.Key;
+                _equipmentDict.Remove(slot);
+                OnEquipmentChange?.Invoke(slot, null);
+                return true;
+            }
+        }
+        return false;
     }
 }

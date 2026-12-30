@@ -19,7 +19,7 @@ public class TileManager : MonoBehaviour
     //private float tilesize => baseWidth/2;
     private float gap = 0.01f;
     
-    //[SerializeField] private CharacterActor selectedCharacter ;
+    //[SerializeField] private CharacterCombat selectedCharacter ;
     private CharacterTile selectedCharacterTile;
 
     public CharacterTile SelectedCharacterTile
@@ -209,17 +209,17 @@ public class TileManager : MonoBehaviour
                             //    Istarget = false;
                             //    break;
                             case ESkillTarget.ally:
-                                if(targetTile is CharacterTile charTile && charTile.CharacterActor.Character.Team == 0) Istarget = true;
+                                if(targetTile is CharacterTile charTile && charTile.CharacterCombat.Character.Team == 0) Istarget = true;
                                 break;
                             case ESkillTarget.enemy:
-                                if (targetTile is CharacterTile charTile2 && charTile2.CharacterActor.Character.Team != 0)
+                                if (targetTile is CharacterTile charTile2 && charTile2.CharacterCombat.Character.Team != 0)
                                 {
                                     //Debug.Log("Found Enemy");
                                     Istarget = true;
                                 }
                                 break;
                             //case ESkillTarget.self:
-                            //    if (targetTile is CharacterTile charTile && charTile.CharacterActor.Character.Team == 0) Istarget = true;
+                            //    if (targetTile is CharacterTile charTile && charTile.CharacterCombat.Character.Team == 0) Istarget = true;
                             //    break;
                             case ESkillTarget.tile:
                                 Istarget = true;
@@ -247,7 +247,7 @@ public class TileManager : MonoBehaviour
             //Debug.Log("Nocar in combat");
             return;
         }
-        foreach (CharacterActor target in CombatManager.Instance.CharacterInCombat)
+        foreach (CharacterCombat target in CombatManager.Instance.CharacterInCombat)
         {
             int qq = 0;
             int rr = 0;
@@ -262,7 +262,7 @@ public class TileManager : MonoBehaviour
         }
 
     }
-    public CharacterTile ToCharacterTile(HexTile tile, CharacterActor character)
+    public CharacterTile ToCharacterTile(HexTile tile, CharacterCombat character)
     {
         int q = tile.hex.q;
         int r = tile.hex.r;
@@ -332,14 +332,14 @@ public class TileManager : MonoBehaviour
             {
                 SelectedCharacterTile = null;
             }
-            else if(charTile.CharacterActor.Character.Team == 0) //Fix Later (Team Management) สลับตัวเลือก || เลือกตัว 
+            else if(charTile.CharacterCombat.Character.Team == 0) //Fix Later (Team Management) สลับตัวเลือก || เลือกตัว 
             {
                 SelectedCharacterTile = charTile;
             }
-            else if(charTile.CharacterActor.Character.Team != 0 && SelectedCharacterTile != null && skillReachableTile.Contains(tile)) //โจมตี
+            else if(charTile.CharacterCombat.Character.Team != 0 && SelectedCharacterTile != null && skillReachableTile.Contains(tile)) //โจมตี
             {
-                CombatManager.Instance.AttackEnemy(SelectedCharacterTile.CharacterActor, charTile.CharacterActor);
-                //AttackEnemy(SelectedCharacterTile.CharacterActor, charTile.CharacterActor); 
+                CombatManager.Instance.AttackEnemy(SelectedCharacterTile.CharacterCombat, charTile.CharacterCombat);
+                //AttackEnemy(SelectedCharacterTile.CharacterCombat, charTile.CharacterCombat); 
             }
             
 
@@ -348,7 +348,7 @@ public class TileManager : MonoBehaviour
         {
             if (walkAbleTile.Contains(tile)) //คลืก tile ที่เดินไปได้
             {
-                CombatManager.Instance.MoveCharacter(SelectedCharacterTile.CharacterActor, tile);
+                CombatManager.Instance.MoveCharacter(SelectedCharacterTile.CharacterCombat, tile);
             }
             //else //ยกเลิกการเลือก
             //{
@@ -424,7 +424,7 @@ public class TileManager : MonoBehaviour
             skillReachableTile.Add(TileDict[item]);
         }
 
-        if (selectedCharacterTile.CharacterActor.Character.AP.Current > 0)
+        if (selectedCharacterTile.CharacterCombat.Stats.AP.Current > 0)
         {
             HighlightTiles(walkAbleTile, ESkillTarget.tile);
             HighlightTiles(skillReachableTile, ESkillTarget.enemy);

@@ -1,2 +1,21 @@
 fileFormatVersion: 2
 guid: c5b8fbc34ad8ff544ab28669fc5766e6
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - SlotContainerGrid: {instanceID: 0}
+  - ItemSlot_PREFAB: {fileID: 941919430055258422, guid: e7726b5a604a98149a7b7270e3ea0274, type: 3}
+  - ItemInvComp_PREFAB: {fileID: 3678642758606250582, guid: e538f3a2de6d20d4eab66850863cc34c, type: 3}
+  - inventory: {instanceID: 0}
+  - HelmetSL: {instanceID: 0}
+  - BodySL: {instanceID: 0}
+  - WeaponSL: {instanceID: 0}
+  - RelicSL: {instanceID: 0}
+  - BootsSL: {instanceID: 0}
+  - invEquipment: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

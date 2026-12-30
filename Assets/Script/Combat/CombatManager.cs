@@ -8,8 +8,8 @@ public class CombatManager : MonoBehaviour
 {
     
     public static CombatManager Instance;
-    [SerializeField] private List<CharacterActor> characterInCombat;
-    public List<CharacterActor> CharacterInCombat
+    [SerializeField] private List<CharacterCombat> characterInCombat;
+    public List<CharacterCombat> CharacterInCombat
     {
         get => characterInCombat;
         set { }
@@ -38,7 +38,7 @@ public class CombatManager : MonoBehaviour
     {
     }
 
-    public bool MoveCharacter(CharacterActor charActor, HexTile targetTile)
+    public bool MoveCharacter(CharacterCombat charActor, HexTile targetTile)
     {
         if (charActor == null || !Useskill(charActor,moveSK)) return false;
 
@@ -48,13 +48,13 @@ public class CombatManager : MonoBehaviour
         return true;
     }
 
-    public bool AttackEnemy(CharacterActor attacker, CharacterActor reciever)
+    public bool AttackEnemy(CharacterCombat attacker, CharacterCombat reciever)
     {
         if (!Useskill(attacker,attackSK)) return false;
 
-        reciever.Character.Health.ModifyValue(-1 * attacker.Character.PAtk);
+        reciever.Stats.Health.ModifyValue(-1 * attacker.Stats.PAtk);
         attacker.HitTarget(reciever);
-        if (reciever.Character.Health.Current <= 0)
+        if (reciever.Stats.Health.Current <= 0)
         {
             reciever.Died();
         }
@@ -63,14 +63,14 @@ public class CombatManager : MonoBehaviour
         //StartCoroutine(attacker.HitAnimation(reciever));
     }
 
-    public bool Useskill(CharacterActor charActor, SkillSO skill)
+    public bool Useskill(CharacterCombat charActor, SkillSO skill)
     {
         bool passFlag = true;
         //Debug.Log(charActor.Character.AP.Current - skill.Ap);
         //if (charActor.Character.AP.Current <= 0) return false; Debug.Log("No AP");
-        if (charActor.Character.AP.Current + skill.Ap < 0) passFlag = false; //เป็นบวก + เพราะใน skill จะตั้งติดลบ
-        if (charActor.Character.Health.Current + skill.Health < 1) passFlag = false;
-        if (charActor.Character.Mana.Current + skill.Mana < 0) passFlag = false;
+        if (charActor.Stats.AP.Current + skill.Ap < 0) passFlag = false; //เป็นบวก + เพราะใน skill จะตั้งติดลบ
+        if (charActor.Stats.Health.Current + skill.Health < 1) passFlag = false;
+        if (charActor.Stats.Mana.Current + skill.Mana < 0) passFlag = false;
 
         if (passFlag)
         {
@@ -84,11 +84,11 @@ public class CombatManager : MonoBehaviour
         }
         
     }
-    public bool SpentCost(CharacterActor charActor, SkillSO skill)
+    public bool SpentCost(CharacterCombat charActor, SkillSO skill)
     {
-        charActor.Character.AP.ModifyValue(skill.Ap); //เป็นบวก + เพราะใน skill จะตั้งติดลบ
-        charActor.Character.Health.ModifyValue(skill.Health);
-        charActor.Character.Mana.ModifyValue(skill.Mana);
+        charActor.Stats.AP.ModifyValue(skill.Ap); //เป็นบวก + เพราะใน skill จะตั้งติดลบ
+        charActor.Stats.Health.ModifyValue(skill.Health);
+        charActor.Stats.Mana.ModifyValue(skill.Mana);
         return true;
     }
 
@@ -96,7 +96,7 @@ public class CombatManager : MonoBehaviour
     {
         foreach (var character in characterInCombat)
         {
-            character.Character.AP.ModifyValue(character.Character.AP.Max);
+            character.Stats.AP.ModifyValue(character.Stats.AP.Max);
         }
     }
 }
