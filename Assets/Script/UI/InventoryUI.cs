@@ -11,7 +11,8 @@ public class InventoryUI : BaseUI, IInventoryBaseUI
     [SerializeField] ItemSlot ItemSlot_PREFAB;
     [SerializeField] ItemInvComp ItemInvComp_PREFAB;
 
-    [SerializeField] protected Inventory inventory = new Inventory();
+    [SerializeField] protected MonoBehaviour inventoryOJB_Inspector;
+    protected IInventoryBase inventory { get => inventoryOJB_Inspector as IInventoryBase; set { inventoryOJB_Inspector = value as MonoBehaviour; } }
     public virtual IInventoryBase Inventory => inventory;
     [SerializeField] protected BaseCharacter character;
     public BaseCharacter Character => character;
@@ -41,7 +42,7 @@ public class InventoryUI : BaseUI, IInventoryBaseUI
         slot.ItemOBJ = invComp;
     }
 
-    void BindInventory(Inventory targetInv)
+    void BindInventory(IInventoryBase targetInv)
     {
         inventory = targetInv;
         inventory.OnAddedItem += (_) => RefreshUI();
@@ -58,6 +59,11 @@ public class InventoryUI : BaseUI, IInventoryBaseUI
 
     public virtual void RefreshUI()
     {
+        if(!(inventory is Inventory inv))
+        {
+            return;
+        }
+
         //delete all slot
         int childnum = SlotContainerGrid.transform.childCount;
         for (int i = 0; i < childnum; i++)
@@ -70,7 +76,7 @@ public class InventoryUI : BaseUI, IInventoryBaseUI
         //create new whole slot with item
         if (inventory == null) return;
 
-        for (int i = 0; i < inventory.CurrentItemCount; i++)
+        for (int i = 0; i < inv.CurrentItemCount; i++)
         {
             ItemSlot newSlot = Instantiate(ItemSlot_PREFAB, SlotContainerGrid.gameObject.transform);
             //newSlot.name = "slot" + i;
@@ -81,7 +87,7 @@ public class InventoryUI : BaseUI, IInventoryBaseUI
         //add item to slot
 
         int counter = 0;
-        foreach (var item in inventory.ItemList)
+        foreach (var item in inv.ItemList)
         {
             CreateInvItemComp(slotDict[counter], item);
             counter++;
@@ -120,10 +126,10 @@ public class InventoryUI : BaseUI, IInventoryBaseUI
         slot.OnBeingDestroy -= UnbindItemSlot;
     }
 
-    private void HandleItemOnDropArea(ItemInvComp itemComp)
+    protected void HandleItemOnDropArea(ItemInvComp itemComp , InvDropArea dropArea)
     {
-        //Debug.Log("HandleItemOnDropArea");
-        bool isSuccess = character.TransferItem(itemComp.CurrentInv, inventory, itemComp.Item);
+        bool isSuccess = CallCharacterTransferItem(itemComp , dropArea);
+
         if (isSuccess)
         {
             itemComp.AcceptDrop();
@@ -132,10 +138,13 @@ public class InventoryUI : BaseUI, IInventoryBaseUI
         {
             itemComp.DenialDrop();
         }
-
-
-        
     }
+
+    protected virtual bool CallCharacterTransferItem(ItemInvComp itemComp, InvDropArea dropArea)
+    {
+        return character.TransferItem(itemComp.CurrentInv, inventory, itemComp.Item);
+    }
+
     private void TransferItem(ItemInstance inItem, IInventoryBase sourceInv, ItemSlot slot = null)
     {
         character.TransferItem(sourceInv, inventory, inItem);

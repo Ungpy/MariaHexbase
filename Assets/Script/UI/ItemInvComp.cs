@@ -118,14 +118,14 @@ public class ItemInvComp : UIComponent, IBeginDragHandler, IDragHandler, IEndDra
         IsfindNewParent = true;
     }
 
-    public void DenialDrop()
+    public void DenialDrop(string callerText = null)
     {
-        Debug.Log("Denial Drop");
+        Debug.Log(callerText + " Denial Drop");
         SetNewSlotParent(newParent);
     }
-    public void AcceptDrop()
+    public void AcceptDrop(string callerText = null)
     {
-        Debug.Log("Accept Drop");
+        Debug.Log(callerText + " Accept Drop");
         IsfindNewParent = true;
         Destroy(this.gameObject);
     } 

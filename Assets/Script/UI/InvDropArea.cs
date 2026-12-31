@@ -5,7 +5,7 @@ using UnityEngine.EventSystems;
 public class InvDropArea : UIComponent, IDropHandler
 {
     //ไอเทมอะไร มาจากinvไหน
-    public event Action<ItemInvComp> OnDropedItemComp;
+    public event Action<ItemInvComp, InvDropArea> OnDropedItemComp;
     public void OnDrop(PointerEventData eventData)
     {
         if (!VerifyInput(eventData)) 
@@ -22,7 +22,9 @@ public class InvDropArea : UIComponent, IDropHandler
     protected virtual void HandleDropedInput(PointerEventData eventData)
     {
         ItemInvComp draggedItem = eventData.pointerDrag.GetComponent<ItemInvComp>();
-        OnDropedItemComp?.Invoke(draggedItem);
+        OnDropedItemComp?.Invoke(draggedItem, this);
+
+        Debug.Log("DropArea Recieve item drop : " + draggedItem.name);
     }
 
 

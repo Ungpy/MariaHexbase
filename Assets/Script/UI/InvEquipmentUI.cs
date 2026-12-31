@@ -31,7 +31,7 @@ public class InvEquipmentUI : InventoryUI, IInventoryBaseUI
 
         foreach (var slot in SLOT_DICT.Values)
         {
-            Debug.Log(slot.name);
+            //Debug.Log(slot.name);
             BindSlot(slot);
         }
 
@@ -41,13 +41,15 @@ public class InvEquipmentUI : InventoryUI, IInventoryBaseUI
 
     void BindSlot(EquipmentSlot slotEQ)
     {
-        slotEQ.OnRecieveDropItem += CallCharacterTransferItem;
+        slotEQ.OnDropedItemComp += HandleItemOnDropArea;
+        //slotEQ.OnRecieveDropItem += CallCharacterTransferItem;
         slotEQ.OnBeingDestroy += UnbindSlot;
     }
     void UnbindSlot(UIComponent slot)
     {
         if (!(slot is EquipmentSlot slotEQ)) return;
-        slotEQ.OnRecieveDropItem -= CallCharacterTransferItem;
+        slotEQ.OnDropedItemComp -= HandleItemOnDropArea;
+        //slotEQ.OnRecieveDropItem -= CallCharacterTransferItem;
         slotEQ.OnBeingDestroy -= UnbindSlot;
     }
 
@@ -62,38 +64,49 @@ public class InvEquipmentUI : InventoryUI, IInventoryBaseUI
     //    RefreshUI(); // เปลี่ยน item ใน ui แบบทุก slot อ้างอิงตาม invEQ
     //}
 
-    private void CallCharacterTransferItem(ItemInstance equipment, IInventoryBase inveq, ItemSlot slot)
-    {
-        if (!(slot is EquipmentSlot slotEq) || slotEq == null) return;
+    //private void CallCharacterTransferItem(ItemInstance equipment, IInventoryBase inveq, ItemSlot slot)
+    //{
+    //    if (!(slot is EquipmentSlot slotEq) || slotEq == null) return;
 
-        Debug.Log(
-            $"[EquipDropCheck] sourceInv={inveq?.ToString() ?? "NULL"} | " +
-            $"desInv={this.invEquipment?.ToString() ?? "NULL"} | " +
-            $"item={equipment?.ToString() ?? "NULL"} | " +
-            $"slot={slotEq?.SlotPosition.ToString() ?? "NULL"}"
-        );
-        bool isSuccess = character.TransferItem(inveq, this.invEquipment, equipment, slotEq.SlotPosition);
-        if (!isSuccess) return;
-        Debug.Log("AssignToEquip : " + isSuccess);
-        //RefreshUI();
+    //    bool isSuccess = character.TransferItem(inveq, this.invEquipment, equipment, slotEq.SlotPosition);
+    //    if (!isSuccess) return;
+    //}
+
+    protected override bool CallCharacterTransferItem(ItemInvComp itemComp, InvDropArea dropArea)
+    {
+        if(!(dropArea is EquipmentSlot slotEq))
+        {
+            return false;
+        }
+        return character.TransferItem(itemComp.CurrentInv, inventory, itemComp.Item, slotEq.SlotPosition);
     }
 
     public override void RefreshUI()
     {
-        Debug.Log("RefreshUI");
+        //Debug.Log("RefreshUI");
         foreach (var slotType in SLOT_DICT.Keys)
         {
-            if (!invEquipment.EquipmentDict.ContainsKey(slotType) || invEquipment.EquipmentDict[slotType] == null) //ถ้าใน inv ช่องนั้นไม่มีของ
-            {
 
-                SLOT_DICT[slotType].ClearSlot();
-                //Debug.Log(slotType.ToString() + " slot : Clear");
-                continue;
-            }
-            else
+            SLOT_DICT[slotType].ClearSlot();
+
+            if (invEquipment.EquipmentDict.ContainsKey(slotType) && invEquipment.EquipmentDict[slotType] != null)
             {
                 CreateInvItemComp(SLOT_DICT[slotType], invEquipment.EquipmentDict[slotType]);
             }
+
+            //if (!invEquipment.EquipmentDict.ContainsKey(slotType) || invEquipment.EquipmentDict[slotType] == null) //ถ้าใน inv ช่องนั้นไม่มีของ
+            //{
+
+            //    SLOT_DICT[slotType].ClearSlot();
+            //    //Debug.Log(slotType.ToString() + " slot : Clear");
+            //    continue;
+            //}
+            //else
+            //{
+            //    CreateInvItemComp(SLOT_DICT[slotType], invEquipment.EquipmentDict[slotType]);
+            //    //Debug.Log("CreateInvItemComp INVEQ");
+
+            //}
             
 
             //ItemInvComp invComp = Instantiate(ItemInvComp_PREFAB);

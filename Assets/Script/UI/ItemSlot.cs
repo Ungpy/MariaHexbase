@@ -59,12 +59,10 @@ public class ItemSlot : InvDropArea, IPointerEnterHandler, IPointerExitHandler, 
 
     /// <summary> ไอเทมที่ถูกลากมา, Invต้นทาง, ช่องปลายทางที่รับของ </summary>
     public virtual event Action<ItemInstance, IInventoryBase ,ItemSlot> OnRecieveDropItem;
-    public void OnDrop(PointerEventData eventData) //ทำงานร่วมกับ ItemInvComp น่าจะทำงานก่นอ OnEndDrag
-    {
-        base.OnDrop(eventData);
-
-            
-    }
+    //public void OnDrop(PointerEventData eventData) //ทำงานร่วมกับ ItemInvComp น่าจะทำงานก่นอ OnEndDrag
+    //{
+    //    base.OnDrop(eventData);
+    //}
 
     protected override void HandleDropedInput(PointerEventData eventData)
     {
@@ -81,21 +79,8 @@ public class ItemSlot : InvDropArea, IPointerEnterHandler, IPointerExitHandler, 
 
     protected virtual bool ValidateItem(ItemInvComp draggedItem)
     {
-        //Debug.Log("Bawseclass validate" + draggedItem.Item.itemSO.Tag.Contains(EItemTag.item) + "  " + IsEmpty());
         return IsEmpty() && draggedItem.Item.itemSO.Tag.Contains(EItemTag.item);
     }
-
-    //public void ApplyDropResult(bool isValid, ItemInvComp draggedItem)
-    //{
-    //    if (!isValid)
-    //    {
-    //        draggedItem.NewParent = draggedItem.NewParent;
-    //    }
-    //    else
-    //    {
-    //        draggedItem.NewParent = slotRef.transform;
-    //    }
-    //}
 
     public bool IsEmpty()
     {
@@ -105,18 +90,14 @@ public class ItemSlot : InvDropArea, IPointerEnterHandler, IPointerExitHandler, 
     private ItemInvComp GetItemRef()
     {
         var item = slotRef.transform.GetComponentInChildren<ItemInvComp>();
-        //Debug.Log($"Slot: {gameObject.name} | Found Item: {(item != null ? item.name : "NULL")}");
-
         return item;
     }
 
     public void ClearSlot()
     {
-        //Debug.Log("item obj" + ItemOBJ);
         if(ItemOBJ != null)
         {
             Destroy(ItemOBJ);
-            //Debug.Log("destroy ItemOBJ");
             ItemOBJ = null;
         }
     }

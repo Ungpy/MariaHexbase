@@ -13,6 +13,11 @@ public class InventoryEquipment: MonoBehaviour, IInventoryBase
     //public BaseCharacter Character => character;
 
     public event Action<EEquipmentSlot, ItemInstance> OnEquipmentChange;
+
+    public event Action<ItemInstance> OnAddedItem;
+    public event Action<ItemInstance> OnRemoveItem;
+
+
     public bool SetEquipment(EEquipmentSlot SlotTag,ItemInstance item)
     {
         bool isSuccess = false;

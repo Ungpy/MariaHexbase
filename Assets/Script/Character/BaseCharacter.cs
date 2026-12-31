@@ -73,31 +73,44 @@ public class BaseCharacter
 
     public bool TransferItem(IInventoryBase sourceInv, IInventoryBase desInv, ItemInstance item, EEquipmentSlot? targetSlot = null)
     {
-        //Debug.Log("BaeChar ->TransferItem");
-        if (sourceInv == null || desInv == null || item == null) return false;
-        //Debug.Log("BaeChar ->TransferItem step1");
+
+        if (sourceInv == null || desInv == null || item == null)
+        {
+            Debug.LogWarning($"[TransferItem] Invalid null: sourceInv={sourceInv}, desInv={desInv}, item={item}");
+            return false;
+        }
 
         bool isItemAdded = false;
         bool isItemRemoved = false;
 
         if (desInv is InventoryEquipment inveq)
         {
-            if(!targetSlot.HasValue || targetSlot == EEquipmentSlot.None) return false;
+            if (!targetSlot.HasValue || targetSlot == EEquipmentSlot.None)
+            {
+                return false;
+            }
             isItemAdded = inveq.SetEquipment(targetSlot.Value, item);
         }
 
         if (desInv is Inventory inv)
         {
-            //Debug.Log("BaeChar ->TransferItem step2 Des is Inventoryclass");
-            //if (!targetSlot.HasValue || targetSlot == EEquipmentSlot.None) return false;
             isItemAdded = inv.AddItem(item);
         }
 
-        if (!isItemAdded) return false;
+        if (!isItemAdded)
+        {
+            Debug.LogWarning($"Item not Added: item = {item}");
+            return false;
+        }
 
         isItemRemoved = sourceInv.RemoveItem(item);
-        //Debug.Log("isItemRemoved = " + isItemRemoved);
-        if (!isItemRemoved) return false;
+
+        if (!isItemRemoved)
+        {
+            Debug.LogWarning($"Item not Removed from source inv: item = {item}");
+            desInv.RemoveItem(item); //Removed added item
+            return false;
+        }
 
         return true;
     }
