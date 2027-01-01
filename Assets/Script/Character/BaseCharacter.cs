@@ -89,6 +89,11 @@ public class BaseCharacter
             {
                 return false;
             }
+
+            if (!targetSlot.HasValue || targetSlot == EEquipmentSlot.None)
+            {
+                return false;
+            }
             isItemAdded = inveq.SetEquipment(targetSlot.Value, item);
         }
 

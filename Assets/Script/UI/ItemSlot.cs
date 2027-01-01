@@ -37,7 +37,7 @@ public class ItemSlot : InvDropArea, IPointerEnterHandler, IPointerExitHandler, 
         {
             if(ItemOBJ.Item == null)
             {
-                Destroy(ItemOBJ);
+                Destroy(ItemOBJ.gameObject);
             }
         }
     }
@@ -97,7 +97,7 @@ public class ItemSlot : InvDropArea, IPointerEnterHandler, IPointerExitHandler, 
     {
         if(ItemOBJ != null)
         {
-            Destroy(ItemOBJ);
+            Destroy(ItemOBJ.gameObject);
             ItemOBJ = null;
         }
     }

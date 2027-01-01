@@ -78,6 +78,7 @@ public class InvEquipmentUI : InventoryUI, IInventoryBaseUI
         {
             return false;
         }
+
         return character.TransferItem(itemComp.CurrentInv, inventory, itemComp.Item, slotEq.SlotPosition);
     }
 
